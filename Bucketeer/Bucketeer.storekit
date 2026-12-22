@@ -10,14 +10,109 @@
       "internalID" : "6787543222",
       "localizations" : [
         {
-          "description" : "Unlock Mount, Sync and more — one-time purchase.",
-          "displayName" : "Bucketeer Pro (Lifetime)",
+          "description" : "Mount buckets and sync folders. Pay once.",
+          "displayName" : "Bucketeer Pro Lifetime",
           "locale" : "en_US"
         },
         {
-          "description" : "Schaltet Mount, Sync und mehr frei — einmaliger Kauf.",
-          "displayName" : "Bucketeer Pro (für immer)",
+          "description" : "Buckets einbinden, Ordner synchronisieren",
+          "displayName" : "Bucketeer Pro Lifetime",
           "locale" : "de_DE"
+        },
+        {
+          "description" : "Připojení bucketů a synchronizace složek",
+          "displayName" : "Bucketeer Pro natrvalo",
+          "locale" : "cs_CZ"
+        },
+        {
+          "description" : "Tilslut buckets og synkroniser mapper",
+          "displayName" : "Bucketeer Pro på livstid",
+          "locale" : "da_DK"
+        },
+        {
+          "description" : "Προσάρτηση bucket και συγχρονισμός φακέλων",
+          "displayName" : "Bucketeer Pro για πάντα",
+          "locale" : "el_GR"
+        },
+        {
+          "description" : "Mount buckets and sync folders. Pay once.",
+          "displayName" : "Bucketeer Pro Lifetime",
+          "locale" : "en_GB"
+        },
+        {
+          "description" : "Monta buckets y sincroniza carpetas",
+          "displayName" : "Bucketeer Pro de por vida",
+          "locale" : "es_ES"
+        },
+        {
+          "description" : "Liitä bucketit ja synkronoi kansiot",
+          "displayName" : "Bucketeer Pro pysyvästi",
+          "locale" : "fi_FI"
+        },
+        {
+          "description" : "Montage de buckets et synchro de dossiers",
+          "displayName" : "Bucketeer Pro à vie",
+          "locale" : "fr_FR"
+        },
+        {
+          "description" : "Bucketek csatolása és mappák szinkronizálása",
+          "displayName" : "Bucketeer Pro örökre",
+          "locale" : "hu_HU"
+        },
+        {
+          "description" : "Monta i bucket e sincronizza le cartelle",
+          "displayName" : "Bucketeer Pro a vita",
+          "locale" : "it_IT"
+        },
+        {
+          "description" : "バケットをマウントしてフォルダを同期",
+          "displayName" : "Bucketeer Pro 買い切り版",
+          "locale" : "ja_JP"
+        },
+        {
+          "description" : "버킷을 마운트하고 폴더를 동기화하세요",
+          "displayName" : "Bucketeer Pro 평생 이용권",
+          "locale" : "ko_KR"
+        },
+        {
+          "description" : "Koble til bucketer og synkroniser mapper",
+          "displayName" : "Bucketeer Pro for alltid",
+          "locale" : "nb_NO"
+        },
+        {
+          "description" : "Koppel buckets en synchroniseer mappen",
+          "displayName" : "Bucketeer Pro voor altijd",
+          "locale" : "nl_NL"
+        },
+        {
+          "description" : "Montuj zasobniki i synchronizuj foldery",
+          "displayName" : "Bucketeer Pro na stałe",
+          "locale" : "pl_PL"
+        },
+        {
+          "description" : "Monte buckets e sincronize pastas",
+          "displayName" : "Bucketeer Pro vitalício",
+          "locale" : "pt_BR"
+        },
+        {
+          "description" : "Monte buckets e sincronize pastas",
+          "displayName" : "Bucketeer Pro vitalício",
+          "locale" : "pt_PT"
+        },
+        {
+          "description" : "Подключайте бакеты и синхронизируйте папки",
+          "displayName" : "Bucketeer Pro навсегда",
+          "locale" : "ru_RU"
+        },
+        {
+          "description" : "Anslut bucketar och synka mappar",
+          "displayName" : "Bucketeer Pro för alltid",
+          "locale" : "sv_SE"
+        },
+        {
+          "description" : "Bucket bağla, klasörleri eşitle. Tek ödeme.",
+          "displayName" : "Bucketeer Pro Ömür Boyu",
+          "locale" : "tr_TR"
         }
       ],
       "productID" : "za.co.digitalfreedom.bucketeer.pro.lifetime",
@@ -128,6 +223,11 @@
           "description" : "Alla Pro-funktioner gratis i 14 dagar.",
           "displayName" : "14 dagars provperiod",
           "locale" : "sv_SE"
+        },
+        {
+          "description" : "Tüm Pro özelliklerini 14 gün ücretsiz dene.",
+          "displayName" : "14 günlük deneme",
+          "locale" : "tr_TR"
         }
       ],
       "productID" : "za.co.digitalfreedom.bucketeer.pro.trial",

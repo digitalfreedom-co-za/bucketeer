@@ -13,11 +13,21 @@ expert judgment.
 Update 2026-11-22: Marcello adopted the name, subtitle and keywords
 proposal of section 7 for en-US, en-GB and de-DE on 2026-11-22 11:04
 Europe/Rome (decision log #14) and added Turkish (tr) as a 21st store
-locale. The adopted texts and the Turkish drafts now live in
+locale. The listing and the Turkish drafts live in
 [`APP_STORE_METADATA.md`](APP_STORE_METADATA.md), the single source
 for all store texts. No Astro measurement exists for the Turkish
 storefront. Still nothing written to App Store Connect; the write is
 ticket #22.
+
+Update 2026-12-22. Sections 7 and 9 retain the November decisions.
+Apple's [platform version reference](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information)
+excludes other companies' names from keywords and specifies more than
+two characters per keyword. The [December proposals](APP_STORE_METADATA.md#store-locales-21)
+therefore keep the approved names and subtitles for English and German
+and offer generic alternatives to the provider-heavy keyword lists.
+They need owner approval before any change in App Store Connect.
+The remaining locale proposals use product vocabulary and the existing
+research. No new popularity data or native-language reviews are claimed.
 
 ---
 
@@ -383,10 +393,12 @@ measurement exists for the Turkish storefront and none is invented
 here; the drafts follow the adopted en-US direction (`S3 & Azure` in
 the name, the three actions in the subtitle, provider names plus
 local generic terms in the keyword field) as expert judgment. Name,
-subtitle, keywords, promotional text and description are in
-[`APP_STORE_METADATA.md`](APP_STORE_METADATA.md), "Turkish (tr)
-source texts". They need a native Turkish proofread, and ideally an
-Astro TR measurement, before the #22 write.
+subtitle, promotional text, description and the December keyword proposal
+are in the [Turkish listing](APP_STORE_METADATA.md#tr). The November
+keyword draft was
+`aws,bulut,nesne,blob,r2,b2,backblaze,wasabi,yükleme,aktarım,dosya,sürücü,şifreleme,yedekleme`.
+A native Turkish proofread and ideally an Astro TR measurement are still
+needed before the #22 write.
 
 ## 8. Measurement plan
 

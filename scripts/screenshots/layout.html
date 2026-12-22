@@ -1,0 +1,109 @@
+<!doctype html>
+<meta charset="UTF-8">
+<title>Bucketeer for Mac</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:1440px;height:900px;overflow:hidden}
+body{--paper:#fcf7e9;--ink:#131637;--wire:#d8961d;--highlight:#ffc338;background:var(--paper);color:var(--ink);font:500 17px 'Helvetica Neue',Arial,sans-serif}
+body[data-palette=ink]{--paper:#101531;--ink:#fffcf4;--wire:#6b83de}
+body[data-palette=honey]{--paper:#ffbf32;--ink:#131530;--wire:#fff1b1}
+#vault{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--wire);stroke-width:1.55}
+header{height:94px;display:flex;align-items:center;gap:11px;position:relative;padding:14px 73px 0}
+header img{height:58px;width:58px;margin-left:-7px}
+strong{font-size:27px;font-weight:750;letter-spacing:-1.3px}
+code{font:500 17px Menlo,monospace;letter-spacing:.03em}
+header b{width:26px;height:1px;background:currentColor;opacity:.5;margin-inline:8px}
+header .progress{margin-left:auto;display:flex;gap:7px;align-items:center}
+.progress span{width:17px;height:5px;border-radius:4px;background:currentColor;opacity:.18}
+.progress span.on{opacity:1;width:40px}
+h1{font-size:82px;letter-spacing:-.052em;line-height:1.08;font-weight:750;position:absolute;top:97px;left:71px;margin:0;white-space:nowrap;max-width:none}
+:lang(ja) h1,:lang(ko) h1{letter-spacing:-.035em;font-weight:800}
+#stage{position:absolute;left:0;top:195px;width:1440px;height:705px}
+.pane{position:absolute;overflow:hidden;border-radius:19px;background:white;box-shadow:0 40px 70px -24px #08071861,0 8px 18px -8px #0f112849,0 0 0 1px #11183b23}
+.pane img{width:100%;height:auto;display:block}
+.bar{height:36px;display:flex;align-items:center;gap:7px;padding:0 15px;background:#f5f5f6;border-bottom:1px solid #0001}
+.bar i{width:11px;height:11px;border-radius:50%;background:#ff655c}
+.bar i:nth-child(2){background:#ffbd45}.bar i:nth-child(3){background:#32c74b}
+.dim{filter:brightness(.92) saturate(.82)}
+.dim img{filter:blur(1.7px)}
+.website header,.website h1,.website svg{display:none}
+.website #stage{top:0;height:900px}
+.website{background:#eee9e1}
+.website .pane{box-shadow:0 20px 60px #211d3240,0 0 0 1px #0001}
+</style>
+<svg id="vault" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+<header><img alt=""><strong>Bucketeer</strong><b></b><code>macOS</code><div class="progress"></div></header>
+<h1></h1>
+<div id="stage"></div>
+<script>
+const $ = selector => document.querySelector(selector);
+const two = n => String(n).padStart(2,'0');
+const stage = $('#stage');
+const scenes = {
+  browser:    ['honey', ['browser',1296,72,16,true]],
+  accounts:   ['ink',   ['browser',1170,72,79,true],['accounts',586,780,20]],
+  dashboard:  ['cream', ['browser',1190,174,68,true],['dashboard',632,72,16]],
+  versions:   ['ink',   ['versions',1294,73,46,true]],
+  metadata:   ['honey', ['browser',1160,70,72,true],['metadata',602,752,21]],
+  sync:       ['cream', ['sync',1294,72,15,true],['detail',422,935,281]],
+  activity:   ['honey', ['activity',1296,72,45,true]],
+  encryption: ['ink',   ['browser',1220,112,62,true],['encryption',978,230,90]],
+  menu:       ['cream', ['browser',1210,70,65,true],['menu',540,812,19]],
+  pro:        ['ink',   ['browser',1180,153,70,true],['pro',542,75,27]],
+};
+function panel([shot,width,left,top,bar],source,dim){
+  const pane = document.createElement('div');
+  pane.className = 'pane' + (dim ? ' dim' : '');
+  pane.style.cssText = 'width:'+width+'px;left:'+left+'px;top:'+top+'px';
+  if(bar) pane.innerHTML='<div class="bar"><i></i><i></i><i></i></div>';
+  const img = new Image();
+  img.src=source+shot+'.png';
+  pane.append(img);
+  stage.append(pane);
+}
+window.render = async ({source,icon,locale,name,caption,index,count,website}) => {
+  const [palette,...layers] = scenes[name];
+  document.documentElement.lang=locale;
+  document.body.dataset.palette=palette;
+  document.body.className=website?'website':'';
+  stage.replaceChildren();
+  $('header img').src=icon;
+  $('.progress').innerHTML=Array.from({length:count},(_,i)=>'<span class="'+(i===index?'on':'')+'"></span>').join('')+'<code style="margin-left:10px">'+two(index+1)+'</code>';
+  const title=$('h1');
+  title.textContent=caption;
+  title.style.fontSize='82px';
+  await document.fonts.ready;
+  if(!website && title.offsetWidth>1290) title.style.fontSize=(82*1290/title.offsetWidth)+'px';
+  if(title.offsetWidth>1296 || (!website && title.offsetHeight>92)) throw Error(locale+' '+caption);
+  $('#vault').innerHTML=Array.from({length:38},(_,k)=>{
+    const x= index%2 ? 270 : 1170;
+    return '<ellipse cx="'+x+'" cy="756" rx="'+(530+k*9)+'" ry="'+(192+k*5)+'" transform="rotate('+(-54+k*2.7)+' '+x+' 756)" opacity="'+(.25+k*.013)+'"/>';
+  }).join('');
+  if(website){
+    const focus = name==='browser' || name==='versions' || name==='activity' || name==='sync';
+    const base=focus ? name : 'browser';
+    const sizes={browser:704,versions:610,activity:584,sync:335};
+    panel([base,1400,20,(900-sizes[base])/2,true],source,!focus);
+    if(!focus){
+      const [,w,,,bar]=layers[1];
+      const img=new Image();
+      img.src=source+name+'.png';
+      await img.decode();
+      const width=Math.min(w*1.14,820*img.naturalWidth/img.naturalHeight);
+      panel([name,width,(1440-width)/2,(900-width*img.naturalHeight/img.naturalWidth)/2,bar],source,false);
+    }
+    if(name==='sync'){
+      stage.firstChild.style.top='80px';
+      panel(['detail',522,748,348],source,false);
+    }
+  }else{
+    layers.forEach((layer,i)=>panel(layer,source,layers.length>1&&i===0&&name!=='sync'));
+  }
+  await Promise.all([...document.images].map(img=>img.decode()));
+  for(const pane of stage.children){
+    const rect=pane.getBoundingClientRect();
+    if(rect.x<0||rect.y<0||rect.right>1440||rect.bottom>900) throw Error(locale+' '+name+' overflows: '+JSON.stringify(rect));
+  }
+  return getComputedStyle(title).fontSize;
+};
+</script>
