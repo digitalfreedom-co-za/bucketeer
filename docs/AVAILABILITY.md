@@ -34,23 +34,27 @@ wherever they live (Privacy Policy §2).
   deselected while the key is `NO` and no ANSSI declaration has been
   filed.
 
-## Decision log
+## App Store Connect verification
 
-- 2026-11-09 Europe/Rome: Marcello confirmed France remains deselected for Bucketeer v1.0. ASC Pricing and Availability evidence is still outstanding.
+On 22 December 2026 the release check for macOS 1.0 (app ID
+`6787542659`) compared the territory identifiers for the app and each
+purchase against all 175 storefronts returned by App Store Connect.
+The 22 November decision in [#14](https://github.com/digitalfreedom-co-za/bucketeer/issues/14)
+applies to the entire app in France, including both purchases.
 
-## Live App Store Connect configuration
+| Record | Enabled before | Enabled after read-back | Excluded |
+|---|---:|---:|---|
+| Bucketeer | 174 | 170 | CHN, EGY, FRA, RUS, SAU |
+| `pro.trial` | 174 | 170 | CHN, EGY, FRA, RUS, SAU |
+| `pro.lifetime` | 175 | 170 | CHN, EGY, FRA, RUS, SAU |
 
-Unknown. No screenshot or export of Pricing and Availability for the
-app or for the in-app purchase has been recorded. The IAP setup note
-in [`RELEASE_v1.0.md`](RELEASE_v1.0.md) (2026-07-05, all 175
-territories) predates this matrix and is not evidence of the app's
-availability. Localized UI copy, including Russian, is not evidence
-of distribution in that market.
-
-Record the evidence here once it exists: date, who checked, and the
-list of deselected territories for the app and the IAP.
+The check read the app's territory availabilities and both purchases'
+available territories after saving. Automatic availability in newly
+added storefronts remained enabled for both purchases. Version 1.0
+was still in preparation for submission.
 
 ## Pre-submission check
 
-The checklist in [`RELEASE_v1.0.md`](RELEASE_v1.0.md) section 2
-verifies the matrix in App Store Connect before every submission.
+Repeat the comparison for all three records before submission. Review
+new storefronts separately. A translation in the app does not imply
+distribution in that market. See the [release checklist](RELEASE_v1.0.md).

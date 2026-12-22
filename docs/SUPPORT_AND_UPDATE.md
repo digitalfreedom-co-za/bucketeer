@@ -43,11 +43,9 @@ of the App or Bucketeer Pro.
 
 | Version | Market placement | Support period ends | Status |
 |---|---|---|---|
-| 1.0 | November 2026 (planned, not yet live) | at least November 2031 | planned |
+| 1.0 | Pending first release | At least five years from placement | Awaiting verified date |
 
-Planned first market placement for v1.0 is November 2026 (confirmed by
-Marcello 2026-11-09 Europe/Rome). The five-year floor therefore runs
-until at least November 2031. Replace "planned" with the verified App
-Store release month and year once the listing is live, and use the
-same month and year in `docs/APP_STORE_METADATA.md` and the About
-window.
+On 22 December 2026, version 1.0 was still in preparation for submission.
+The November plan expired. Verify the placement month and year before
+calculating the end date. Record the same date here, in the About window
+and in [the store listing](APP_STORE_METADATA.md#support-period-draft).
