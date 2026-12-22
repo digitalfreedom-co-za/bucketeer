@@ -120,6 +120,7 @@ struct ObjectVersionsSheet: View {
                     }
                 }
             }
+            .width(min: 222, ideal: 250)
             TableColumn("versions.column.size") { version in
                 if version.isDeleteMarker {
                     Text("versions.tag.deleteMarker")

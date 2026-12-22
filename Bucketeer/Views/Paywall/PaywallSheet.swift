@@ -26,42 +26,47 @@ struct PaywallSheet: View {
     @State private var purchaseError: String?
 
     var body: some View {
-        VStack(spacing: 24) {
+        ViewThatFits(in: .vertical) {
+            offers
+            ScrollView { offers }
+        }
+        .frame(width: 480)
+        .frame(maxHeight: 640)
+    }
+
+    private var offers: some View {
+        VStack(spacing: 18) {
             header
             bulletList
             priceCard
             trialCard
             footer
         }
-        .padding(36)
-        .frame(width: 480)
+        .padding(24)
+        .fixedSize(horizontal: false, vertical: true)
     }
 
-    // MARK: - Sections
-
     private var header: some View {
-        VStack(spacing: 6) {
-            Image(systemName: "shippingbox.and.arrow.backward.fill")
-                .font(.system(size: 48))
-                .foregroundStyle(.accentInk)
-            Text("paywall.title")
-                .font(.title)
-                .bold()
-            if let feature {
-                Text(LocalizedStringKey(feature.localizedKey))
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
-            } else if case .trial(let days) = container.entitlementManager.state {
-                Text("paywall.trial.remaining \(days)")
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
-            } else {
-                Text("paywall.subtitle")
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
-                    .multilineTextAlignment(.center)
+        HStack(spacing: 14) {
+            BucketeerIcon(size: 76)
+            VStack(alignment: .leading, spacing: 4) {
+                Text("paywall.title")
+                    .font(.title.bold())
+                    .accessibilityAddTraits(.isHeader)
+                Group {
+                    if let feature {
+                        Text(LocalizedStringKey(feature.localizedKey))
+                    } else if case .trial(let days) = container.entitlementManager.state {
+                        Text("paywall.trial.remaining \(days)")
+                    } else {
+                        Text("paywall.subtitle")
+                    }
+                }
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
             }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private var bulletList: some View {
@@ -71,7 +76,9 @@ struct PaywallSheet: View {
             bullet("paywall.bullet.crossAccount", icon: "rectangle.2.swap")
             bullet("paywall.bullet.menubar", icon: "menubar.rectangle")
         }
+        .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color.honey.opacity(0.09), in: RoundedRectangle(cornerRadius: 16))
     }
 
     private func bullet(_ key: LocalizedStringKey, icon: String) -> some View {
@@ -79,14 +86,15 @@ struct PaywallSheet: View {
             Image(systemName: icon)
                 .foregroundStyle(.accentInk)
                 .frame(width: 22)
+                .accessibilityHidden(true)
             Text(key)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 
-    @ViewBuilder
     private var priceCard: some View {
         let entitlement = container.entitlementManager
-        VStack(spacing: 8) {
+        return VStack(spacing: 8) {
             Button {
                 Task { await purchase() }
             } label: {
@@ -106,87 +114,93 @@ struct PaywallSheet: View {
             .disabled(entitlement.purchaseInProgress)
 
             Text("paywall.button.subtitle")
-                .font(.caption)
+                .font(.callout)
                 .foregroundStyle(.secondary)
-
-            HStack(spacing: 16) {
-                Button("paywall.button.restore") {
-                    Task { await restore() }
-                }
-                .disabled(entitlement.purchaseInProgress)
-                RedeemCodeButton()
-            }
-            .buttonStyle(.borderless)
+                .multilineTextAlignment(.center)
         }
-        .padding(16)
-        .frame(maxWidth: .infinity)
-        .background(.background.secondary, in: RoundedRectangle(cornerRadius: 14))
     }
 
-    /// Shown only while the trial is unclaimed and both products are
-    /// loaded, so the terms always carry the real Pro Lifetime price.
+    /// Show the trial only once both products supply the complete terms.
     @ViewBuilder
     private var trialCard: some View {
         let entitlement = container.entitlementManager
         if entitlement.isTrialAvailable,
            entitlement.trialProduct != nil,
            let lifetime = entitlement.product {
-            VStack(spacing: 8) {
-                Text("paywall.trial.title \(ProAccessResolver.trialLengthDays)")
-                    .font(.headline)
+            VStack(alignment: .leading, spacing: 8) {
+                HStack(spacing: 12) {
+                    Text("paywall.trial.title \(ProAccessResolver.trialLengthDays)")
+                        .font(.headline)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Spacer(minLength: 0)
+                    Button("paywall.trial.start") {
+                        Task { await startTrial() }
+                    }
+                    .controlSize(.large)
+                    .fixedSize()
+                    .disabled(entitlement.purchaseInProgress)
+                }
                 Text("paywall.trial.terms \(ProAccessResolver.trialLengthDays) \(lifetime.displayPrice)")
                     .font(.callout)
                     .foregroundStyle(.secondary)
-                    .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
-                Button("paywall.trial.start") {
-                    Task { await startTrial() }
-                }
-                .controlSize(.large)
-                .disabled(entitlement.purchaseInProgress)
             }
             .padding(16)
-            .frame(maxWidth: .infinity)
-            .background(.background.secondary, in: RoundedRectangle(cornerRadius: 14))
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(.background.secondary, in: RoundedRectangle(cornerRadius: 16))
         }
     }
 
-    @ViewBuilder
     private var footer: some View {
-        VStack(spacing: 6) {
-            Text("paywall.familySharing")
-                .font(.footnote)
-                .foregroundStyle(.tertiary)
-            HStack(spacing: 16) {
-                Button("paywall.link.eula") {
-                    openAboutSection(.eula)
-                }
-                .buttonStyle(.link)
-                Button("paywall.link.privacy") {
-                    openAboutSection(.privacy)
-                }
-                .buttonStyle(.link)
-                Button("paywall.link.refund") {
-                    if let url = URL(string: "https://reportaproblem.apple.com") {
-                        NSWorkspace.shared.open(url)
-                    }
-                }
-                .buttonStyle(.link)
-            }
-            .font(.footnote)
-            .foregroundStyle(Color.accentInk)
+        VStack(spacing: 10) {
             if let purchaseError {
                 Text(purchaseError)
-                    .font(.caption)
                     .foregroundStyle(.red)
-                    .padding(.top, 4)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
             }
-            HStack {
-                Spacer()
-                Button("action.cancel") { dismiss() }
-                    .buttonStyle(.borderless)
+            HStack(spacing: 16) {
+                Button("paywall.button.restore") {
+                    Task { await restore() }
+                }
+                .disabled(container.entitlementManager.purchaseInProgress)
+                RedeemCodeButton()
+            }
+            .buttonStyle(.borderless)
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 12) {
+                    legalLinks
+                    Spacer(minLength: 0)
+                    cancelButton
+                }
+                VStack(spacing: 8) {
+                    legalLinks
+                    cancelButton
+                }
             }
         }
+    }
+
+    private var legalLinks: some View {
+        HStack(spacing: 12) {
+            Button("paywall.link.eula") { openAboutSection(.eula) }
+            Button("paywall.link.privacy") { openAboutSection(.privacy) }
+            Button("paywall.link.refund") {
+                if let url = URL(string: "https://reportaproblem.apple.com") {
+                    NSWorkspace.shared.open(url)
+                }
+            }
+        }
+        .buttonStyle(.link)
+        .font(.callout)
+        .foregroundStyle(Color.accentInk)
+    }
+
+    private var cancelButton: some View {
+        Button("action.cancel") { dismiss() }
+            .buttonStyle(.borderless)
+            .foregroundStyle(.primary)
+            .keyboardShortcut(.cancelAction)
     }
 
     // MARK: - Actions

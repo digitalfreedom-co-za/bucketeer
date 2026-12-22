@@ -160,7 +160,9 @@ struct SyncJobListView: View {
                         if let summary = job.lastRunSummary {
                             Text(summary)
                                 .font(.caption2)
-                                .foregroundStyle(.tertiary)
+                                .foregroundStyle(.secondary)
+                                .lineLimit(1)
+                                .help(summary)
                         }
                     }
                 } else {
@@ -169,7 +171,7 @@ struct SyncJobListView: View {
                         .foregroundStyle(.tertiary)
                 }
             }
-            .width(min: 140, ideal: 160)
+            .width(min: 204, ideal: 260)
         }
     }
 

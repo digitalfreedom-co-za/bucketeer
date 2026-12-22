@@ -7,6 +7,18 @@
 
 import SwiftUI
 
+struct BucketeerIcon: View {
+    let size: CGFloat
+
+    var body: some View {
+        Image(nsImage: NSApplication.shared.applicationIconImage ?? NSImage())
+            .resizable()
+            .interpolation(.high)
+            .frame(width: size, height: size)
+            .accessibilityHidden(true)
+    }
+}
+
 extension ShapeStyle where Self == Color {
     /// The app icon's honey yellow (`AccentColor`), for fills only. On a
     /// light background it reaches just 2:1, so text and icons use

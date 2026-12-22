@@ -35,7 +35,7 @@ final class MainWindowRenderTests: XCTestCase {
     private let sidebarSize = CGSize(width: 280, height: 640)
 
     private func sidebar(_ demo: DemoEnvironment) -> some View {
-        SidebarView(viewModel: demo.container.accountListViewModel, selection: .constant(nil))
+        SidebarView(viewModel: demo.container.accountListViewModel, selection: .constant(nil), showingAddSheet: .constant(false))
             .environment(demo.container)
     }
 

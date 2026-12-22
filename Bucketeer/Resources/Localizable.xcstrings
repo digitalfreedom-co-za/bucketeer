@@ -36188,127 +36188,389 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Přidejte účet S3 z bočního panelu a začněte procházet."
+            "value" : "Procházejte S3 a Azure Blob Storage a přetahujte soubory přímo do Finderu."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tilføj en S3-konto fra sidepanelet for at begynde at gennemse."
+            "value" : "Gennemse S3 og Azure Blob Storage, og træk filer direkte til Finder."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Füge in der Seitenleiste ein S3-Konto hinzu, um loszulegen."
+            "value" : "Durchsuche S3 und Azure Blob Storage und ziehe Dateien direkt in den Finder."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Προσθέστε έναν λογαριασμό S3 από την πλαϊνή στήλη για να ξεκινήσετε την περιήγηση."
+            "value" : "Εξερευνήστε το S3 και το Azure Blob Storage και σύρετε αρχεία απευθείας στο Finder."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Add an S3 account from the sidebar to start browsing."
+            "value" : "Browse S3 and Azure Blob Storage. Drag files straight into Finder."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Add an S3 account from the sidebar to start browsing."
+            "value" : "Browse S3 and Azure Blob Storage. Drag files straight into Finder."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Añade una cuenta S3 desde la barra lateral para empezar a navegar."
+            "value" : "Explora S3 y Azure Blob Storage y arrastra archivos directamente al Finder."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lisää S3-tili sivupalkista aloittaaksesi selaamisen."
+            "value" : "Selaa S3- ja Azure Blob Storage -tiedostoja ja vedä ne suoraan Finderiin."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ajoutez un compte S3 depuis la barre latérale pour commencer à parcourir."
+            "value" : "Parcourez S3 et Azure Blob Storage et faites glisser vos fichiers directement dans le Finder."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A böngészés megkezdéséhez adjon hozzá egy S3-fiókot az oldalsávban."
+            "value" : "Böngésszen az S3 és az Azure Blob Storage fájljai között, és húzza őket közvetlenül a Finderbe."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aggiungi un account S3 dalla barra laterale per iniziare a esplorare."
+            "value" : "Esplora S3 e Azure Blob Storage e trascina i file direttamente nel Finder."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "サイドバーから S3 アカウントを追加してブラウズを開始してください。"
+            "value" : "S3 や Azure Blob Storage のファイルを閲覧して、そのまま Finder にドラッグできます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "탐색을 시작하려면 사이드바에서 S3 계정을 추가하십시오."
+            "value" : "S3와 Azure Blob Storage의 파일을 살펴보고 Finder로 바로 드래그하세요."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Legg til en S3-konto fra sidepanelet for å begynne å bla."
+            "value" : "Bla gjennom S3 og Azure Blob Storage og dra filer rett inn i Finder."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Voeg een S3-account toe via de zijbalk om te beginnen met bladeren."
+            "value" : "Blader door S3 en Azure Blob Storage en sleep bestanden rechtstreeks naar de Finder."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dodaj konto S3 z paska bocznego, aby rozpocząć przeglądanie."
+            "value" : "Przeglądaj S3 i Azure Blob Storage i przeciągaj pliki wprost do Findera."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Adicione uma conta S3 na barra lateral para começar a navegar."
+            "value" : "Explore o S3 e o Azure Blob Storage e arraste os arquivos direto para o Finder."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Adicione uma conta S3 na barra lateral para começar a navegar."
+            "value" : "Explore o S3 e o Azure Blob Storage e arraste os ficheiros diretamente para o Finder."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Добавьте учётную запись S3 в боковом меню, чтобы начать просмотр."
+            "value" : "Просматривайте файлы в S3 и Azure Blob Storage и перетаскивайте их прямо в Finder."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lägg till ett S3-konto från sidofältet för att börja bläddra."
+            "value" : "Bläddra i S3 och Azure Blob Storage och dra filer direkt till Finder."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gezmeye başlamak için kenar çubuğundan bir S3 hesabı ekle."
+            "value" : "S3 ve Azure Blob Storage dosyalarına göz at ve onları doğrudan Finder’a sürükle."
+          }
+        }
+      }
+    },
+    "empty.no-account.keychain" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klíče se ukládají do Klíčenky na Macu."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dine nøgler gemmes i Mac-computerens nøglering."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Mac speichert die Zugangsschlüssel im Schlüsselbund."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Τα κλειδιά σας αποθηκεύονται στην Κλειδοθήκη του Mac."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your access keys are saved in your Mac’s Keychain."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your access keys are saved in your Mac’s Keychain."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus claves se guardan en el llavero del Mac."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avaimet tallennetaan Macin avainnippuun."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos clés sont enregistrées dans le trousseau du Mac."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A hozzáférési kulcsokat a Mac kulcskarikája tárolja."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le chiavi di accesso vengono salvate nel portachiavi del Mac."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アクセスキーは Mac のキーチェーンに保存されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "접근 키는 Mac의 키체인에 저장됩니다."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tilgangsnøklene lagres i Nøkkelring på Macen."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je toegangssleutels worden bewaard in de sleutelhanger van je Mac."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klucze dostępu są zapisywane w pęku kluczy na Macu."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As chaves de acesso são salvas nas Chaves do Mac."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As chaves de acesso são guardadas no porta-chaves do Mac."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ключи доступа сохраняются в связке ключей на Mac."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Åtkomstnycklarna sparas i nyckelringen på datorn."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erişim anahtarların Mac’indeki Anahtar Zinciri’ne kaydedilir."
+          }
+        }
+      }
+    },
+    "empty.no-account.select" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vybrat účet"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vælg konto"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konto auswählen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Επιλογή λογαριασμού"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose Account"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose Account"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elegir cuenta"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valitse tili"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisir un compte"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fiók kiválasztása"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scegli account"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アカウントを選択"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "계정 선택"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Velg konto"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kies account"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wybierz konto"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolher conta"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolher conta"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выбрать учётную запись"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Välj konto"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hesap seç"
           }
         }
       }
@@ -36319,127 +36581,127 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Není vybrán žádný účet"
+            "value" : "Soubory v cloudu v jednom okně"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ingen konto valgt"
+            "value" : "Dine filer i skyen i ét vindue"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kein Konto ausgewählt"
+            "value" : "Deine Cloud-Dateien in einem Fenster"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Δεν έχει επιλεγεί λογαριασμός"
+            "value" : "Τα αρχεία σας στο cloud σε ένα παράθυρο"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No Account Selected"
+            "value" : "Your cloud files in one window"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No Account Selected"
+            "value" : "Your cloud files in one window"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ninguna cuenta seleccionada"
+            "value" : "Tus archivos en la nube en una ventana"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ei valittua tiliä"
+            "value" : "Pilvitiedostosi yhdessä ikkunassa"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aucun compte sélectionné"
+            "value" : "Vos fichiers cloud dans une seule fenêtre"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nincs kiválasztott fiók"
+            "value" : "Felhőben tárolt fájljai egy ablakban"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nessun account selezionato"
+            "value" : "I tuoi file nel cloud in una sola finestra"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "アカウントが選択されていません"
+            "value" : "クラウドのファイルをひとつのウインドウに"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "계정이 선택되지 않음"
+            "value" : "클라우드 파일을 한 창에서"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ingen konto valgt"
+            "value" : "Skyfilene dine i ett vindu"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Geen account geselecteerd"
+            "value" : "Je cloudbestanden in één venster"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Brak wybranego konta"
+            "value" : "Pliki z chmury w jednym oknie"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nenhuma conta selecionada"
+            "value" : "Seus arquivos da nuvem em uma só janela"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nenhuma conta selecionada"
+            "value" : "Os seus ficheiros na nuvem numa só janela"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Учётная запись не выбрана"
+            "value" : "Файлы из облака в одном окне"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inget konto valt"
+            "value" : "Dina molnfiler i ett fönster"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Seçili Hesap Yok"
+            "value" : "Bulut dosyaların tek pencerede"
           }
         }
       }
@@ -49137,127 +49399,127 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Synchronizace na pozadí mezi libovolnými poskytovateli"
+            "value" : "Naplánujte synchronizaci složek na pozadí"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Baggrundssynkronisering mellem alle udbydere"
+            "value" : "Planlæg synkronisering af mapper i baggrunden"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hintergrund-Sync zwischen beliebigen Anbietern"
+            "value" : "Ordner nach Zeitplan im Hintergrund synchronisieren"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Συγχρονισμός στο παρασκήνιο μεταξύ οποιωνδήποτε παρόχων"
+            "value" : "Προγραμματίστε συγχρονισμό φακέλων στο παρασκήνιο"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Background sync between any provider"
+            "value" : "Schedule folder syncs in the background"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Background sync between any provider"
+            "value" : "Schedule folder syncs in the background"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sincronización en segundo plano entre todos los proveedores"
+            "value" : "Programa la sincronización de carpetas en segundo plano"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Taustasynkronointi kaikkien palveluntarjoajien välillä"
+            "value" : "Ajasta kansioiden synkronointi taustalla"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Synchronisation en arrière-plan entre tous les fournisseurs"
+            "value" : "Planifiez la synchronisation des dossiers en arrière-plan"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Háttérszinkronizálás tetszőleges szolgáltatók között"
+            "value" : "Mappák ütemezett szinkronizálása a háttérben"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sincronizzazione in background tra qualsiasi provider"
+            "value" : "Pianifica la sincronizzazione delle cartelle in background"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "任意のプロバイダ間でバックグラウンド同期"
+            "value" : "フォルダのバックグラウンド同期を予約"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "모든 공급자 간 백그라운드 동기화"
+            "value" : "폴더를 백그라운드에서 동기화하도록 예약"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bakgrunnssynkronisering mellom alle leverandører"
+            "value" : "Planlegg mappesynkronisering i bakgrunnen"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Synchronisatie op de achtergrond tussen willekeurige providers"
+            "value" : "Plan de synchronisatie van mappen op de achtergrond"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Synchronizacja w tle między dowolnymi dostawcami"
+            "value" : "Zaplanuj synchronizację folderów w tle"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sincronização em segundo plano entre quaisquer provedores"
+            "value" : "Agende a sincronização de pastas em segundo plano"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sincronização em segundo plano entre quaisquer fornecedores"
+            "value" : "Agende a sincronização de pastas em segundo plano"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Фоновая синхронизация между любыми провайдерами"
+            "value" : "Настройте фоновую синхронизацию папок по расписанию"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bakgrundssynkronisering mellan alla leverantörer"
+            "value" : "Schemalägg mappsynkronisering i bakgrunden"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tüm sağlayıcılar arasında arka planda eşitleme"
+            "value" : "Klasörleri arka planda eşitlemek için zamanlama ayarla"
           }
         }
       }
@@ -49661,127 +49923,127 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jednorázový nákup, žádné předplatné, Rodinné sdílení zapnuto."
+            "value" : "Jednorázový nákup bez předplatného. Podporuje Rodinné sdílení."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Engangskøb, intet abonnement, Familiedeling slået til."
+            "value" : "Engangskøb uden abonnement. Understøtter Familiedeling."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Einmaliger Kauf, kein Abo, Familienfreigabe aktiv."
+            "value" : "Einmalkauf ohne Abo. Unterstützt die Familienfreigabe."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Εφάπαξ αγορά, χωρίς συνδρομή, με ενεργή Οικογενειακή κοινή χρήση."
+            "value" : "Εφάπαξ αγορά χωρίς συνδρομή. Υποστηρίζει την Οικογενειακή κοινή χρήση."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "One-time purchase, no subscription, Family Sharing on."
+            "value" : "One-time purchase. No subscription. Supports Family Sharing."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "One-time purchase, no subscription, Family Sharing on."
+            "value" : "One-time purchase. No subscription. Supports Family Sharing."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Compra única, sin suscripción, Compartir en familia activado."
+            "value" : "Compra única sin suscripción. Compatible con En familia."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kertaostos, ei tilausta, Perhejako käytössä."
+            "value" : "Kertaostos ilman tilausta. Tukee Perhejakoa."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Achat unique, sans abonnement, Partage familial activé."
+            "value" : "Achat unique sans abonnement. Compatible avec le partage familial."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Egyszeri vásárlás, nincs előfizetés, Családi megosztás bekapcsolva."
+            "value" : "Egyszeri vásárlás, előfizetés nélkül. Támogatja a Családi megosztást."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Acquisto unico, niente abbonamento, In famiglia attivo."
+            "value" : "Acquisto unico senza abbonamento. Supporta “In famiglia”."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1 回限りの購入、サブスクリプションなし、ファミリー共有対応。"
+            "value" : "サブスクリプション不要の買い切り。ファミリー共有に対応。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1회 구입, 구독 없음, 가족 공유 지원."
+            "value" : "구독 없이 한 번만 구입하세요. 가족 공유를 지원합니다."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Engangskjøp, ingen abonnement, Familiedeling er på."
+            "value" : "Engangskjøp uten abonnement. Støtter Familiedeling."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eenmalige aankoop, geen abonnement, Delen met gezin ingeschakeld."
+            "value" : "Eenmalige aankoop zonder abonnement. Ondersteunt Delen met gezin."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jednorazowy zakup, bez subskrypcji, Chmura rodzinna włączona."
+            "value" : "Jednorazowy zakup bez subskrypcji. Obsługa Chmury rodzinnej."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Compra única, sem assinatura, Compartilhamento Familiar ativo."
+            "value" : "Compra única sem assinatura. Compatível com o Compartilhamento Familiar."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Compra única, sem subscrição, com Partilha com a Família."
+            "value" : "Compra única sem subscrição. Compatível com a Partilha com a família."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Разовая покупка, без подписки, с поддержкой Семейного доступа."
+            "value" : "Разовая покупка без подписки. Поддерживается Семейный доступ."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Engångsköp, ingen prenumeration, Familjedelning på."
+            "value" : "Engångsköp utan abonnemang. Stöd för Familjedelning."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tek seferlik satın alma, abonelik yok, Aile Paylaşımı açık."
+            "value" : "Abonelik gerektirmeyen tek seferlik satın alma. Aile Paylaşımı desteklenir."
           }
         }
       }
@@ -50044,137 +50306,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bucketeer Pro şu anda kullanılamıyor. Birazdan yeniden dene."
-          }
-        }
-      }
-    },
-    "paywall.familySharing" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rodinné sdílení povoleno."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Familiedeling slået til."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Familienfreigabe aktiv."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Η Οικογενειακή κοινή χρήση είναι ενεργοποιημένη."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Family Sharing enabled."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Family Sharing enabled."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Compartir en familia activado."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Perhejako käytössä."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Partage familial activé."
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Családi megosztás engedélyezve."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "In famiglia attivo."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ファミリー共有が有効です。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "가족 공유가 활성화되었습니다."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Familiedeling aktivert."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Delen met gezin actief."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chmura rodzinna włączona."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Compartilhamento Familiar ativo."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Partilha com a Família ativada."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Семейный доступ включён."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Familjedelning aktiverad."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aile Paylaşımı etkin."
           }
         }
       }
@@ -51102,127 +51233,127 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jednorázovým nákupem odemkněte připojování disků, synchronizaci na pozadí, kopírování mezi účty a režim řádku nabídek."
+            "value" : "Méně ručního přenášení souborů."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lås op for montering, baggrundssynkronisering, kopiering mellem konti og menulinjetilstand med et engangskøb."
+            "value" : "Brug mindre tid på at flytte filer manuelt."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mit einem einmaligen Kauf Laufwerke einbinden, im Hintergrund synchronisieren, zwischen Konten kopieren und den Menüleisten-Modus nutzen."
+            "value" : "Weniger Dateien von Hand verschieben."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ξεκλειδώστε την προσάρτηση, τον συγχρονισμό στο παρασκήνιο, την αντιγραφή μεταξύ λογαριασμών και τη λειτουργία γραμμής μενού με μία εφάπαξ αγορά."
+            "value" : "Λιγότερος χρόνος για χειροκίνητες μεταφορές αρχείων."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unlock mounting, background sync, cross-account copy and menubar mode with a one-time purchase."
+            "value" : "Spend less time moving files by hand."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unlock mounting, background sync, cross-account copy and menubar mode with a one-time purchase."
+            "value" : "Spend less time moving files by hand."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Desbloquea el montaje, la sincronización en segundo plano, la copia entre cuentas y el modo barra de menús con una compra única."
+            "value" : "Dedica menos tiempo a mover archivos a mano."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avaa liittäminen, taustasynkronointi, tilien välinen kopiointi ja valikkorivitila kertaostoksella."
+            "value" : "Siirrä vähemmän tiedostoja käsin."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Débloquez le montage, la synchronisation en arrière-plan, la copie entre comptes et le mode barre des menus avec un achat unique."
+            "value" : "Passez moins de temps à déplacer vos fichiers à la main."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Egyszeri vásárlással feloldhatja a csatolást, a háttérszinkronizálást, a fiókok közötti másolást és a menüsoros módot."
+            "value" : "Kevesebb időt kell a fájlok kézi áthelyezésére fordítania."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sblocca il montaggio, la sincronizzazione in background, la copia tra account e la modalità barra dei menu con un acquisto unico."
+            "value" : "Dedica meno tempo a spostare i file a mano."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "一度の購入で、マウント、バックグラウンド同期、アカウント間コピー、メニューバーモードが使えます。"
+            "value" : "ファイルを手動で移す手間を減らせます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "한 번 구입으로 마운트, 백그라운드 동기화, 계정 간 복사, 메뉴 막대 모드를 이용하세요."
+            "value" : "파일을 직접 옮기는 시간을 줄이세요."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lås opp montering, bakgrunnssynkronisering, kopiering mellom kontoer og menylinjemodus med et engangskjøp."
+            "value" : "Bruk mindre tid på å flytte filer manuelt."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ontgrendel koppelen, achtergrondsynchronisatie, kopiëren tussen accounts en de menubalkmodus met een eenmalige aankoop."
+            "value" : "Besteed minder tijd aan het handmatig verplaatsen van bestanden."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Odblokuj montowanie, synchronizację w tle, kopiowanie między kontami i tryb paska menu jednym zakupem."
+            "value" : "Poświęcaj mniej czasu na ręczne przenoszenie plików."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Desbloqueie montagem, sincronização em segundo plano, cópia entre contas e modo barra de menus com uma compra única."
+            "value" : "Gaste menos tempo movendo arquivos à mão."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Desbloqueie a montagem, a sincronização em segundo plano, a cópia entre contas e o modo de barra de menus com uma compra única."
+            "value" : "Passe menos tempo a mover ficheiros à mão."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Одна покупка открывает монтирование, фоновую синхронизацию, копирование между учётными записями и режим строки меню."
+            "value" : "Тратьте меньше времени на перенос файлов вручную."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lås upp montering, bakgrundssynkronisering, kopiering mellan konton och menyradsläge med ett engångsköp."
+            "value" : "Lägg mindre tid på att flytta filer för hand."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bağlama, arka planda eşitleme, hesaplar arası kopyalama ve menü çubuğu modunun kilidini tek seferlik bir satın almayla aç."
+            "value" : "Dosyaları elle taşımaya daha az zaman ayır."
           }
         }
       }
@@ -83645,7 +83776,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zkušební verze je zdarma a trvá %1$#@days@. Poté přestanou fungovat výše uvedené funkce Pro, Bucketeer se vrátí k bezplatné verzi a nic se neúčtuje. Pro doživotně je jednorázový nákup za %2$@."
+            "value" : "Vyzkoušejte Pro na %1$#@days@ zdarma. Poté funkce Pro skončí a bezplatná verze vám zůstane. Nic se neúčtuje. Pro si můžete ponechat za jednorázovou platbu %2$@."
           },
           "substitutions" : {
             "days" : {
@@ -83679,7 +83810,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Prøveperioden er gratis og varer %1$#@days@. Derefter holder Pro-funktionerne ovenfor op med at virke, Bucketeer går tilbage til gratisversionen, og der opkræves intet. Pro Livstid er et engangskøb til %2$@."
+            "value" : "Prøv Pro gratis i %1$#@days@. Derefter slutter Pro, og du fortsætter med gratisversionen uden at betale noget. Du kan beholde Pro for et engangsbeløb på %2$@."
           },
           "substitutions" : {
             "days" : {
@@ -83707,7 +83838,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Testphase ist kostenlos und dauert %1$#@days@. Danach funktionieren die oben genannten Pro-Funktionen nicht mehr, Bucketeer läuft als kostenlose Version weiter und es wird nichts berechnet. Pro für immer ist ein einmaliger Kauf für %2$@."
+            "value" : "Teste Pro %1$#@days@ kostenlos. Danach enden die Pro-Funktionen und du nutzt die Gratisversion weiter. Es wird nichts abgebucht. Behalte Pro auf Wunsch für einmalig %2$@."
           },
           "substitutions" : {
             "days" : {
@@ -83735,7 +83866,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Η δοκιμή είναι δωρεάν και διαρκεί %1$#@days@. Μετά οι λειτουργίες Pro που αναφέρονται παραπάνω σταματούν να λειτουργούν, το Bucketeer επιστρέφει στη δωρεάν έκδοση και δεν γίνεται καμία χρέωση. Το Pro εφ' όρου ζωής είναι εφάπαξ αγορά στην τιμή %2$@."
+            "value" : "Δοκιμάστε το Pro δωρεάν για %1$#@days@. Μετά, οι λειτουργίες Pro απενεργοποιούνται και συνεχίζετε στη δωρεάν έκδοση χωρίς καμία χρέωση. Για να κρατήσετε το Pro, πληρώστε %2$@ μία φορά."
           },
           "substitutions" : {
             "days" : {
@@ -83763,7 +83894,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The trial is free and lasts %1$#@days@. Afterwards the Pro features listed above stop working, Bucketeer returns to the free version and nothing is charged. Pro Lifetime is a one-time purchase at %2$@."
+            "value" : "Try Pro free for %1$#@days@. Then Pro features turn off and you keep the free version. You won’t be charged. To keep Pro, pay %2$@ once."
           },
           "substitutions" : {
             "days" : {
@@ -83791,7 +83922,7 @@
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The trial is free and lasts %1$#@days@. Afterwards the Pro features listed above stop working, Bucketeer returns to the free version and nothing is charged. Pro Lifetime is a one-time purchase at %2$@."
+            "value" : "Try Pro free for %1$#@days@. Then Pro features turn off and you keep the free version. You won’t be charged. To keep Pro, pay %2$@ once."
           },
           "substitutions" : {
             "days" : {
@@ -83819,7 +83950,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La prueba es gratuita y dura %1$#@days@. Después, las funciones Pro indicadas arriba dejan de funcionar, Bucketeer vuelve a la versión gratuita y no se cobra nada. Pro de por vida es una compra única de %2$@."
+            "value" : "Prueba Pro gratis durante %1$#@days@. Después se desactivan las funciones Pro y sigues con la versión gratuita sin ningún cargo. Si quieres conservar Pro, paga %2$@ una sola vez."
           },
           "substitutions" : {
             "days" : {
@@ -83847,7 +83978,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kokeilu on maksuton ja kestää %1$#@days@. Sen jälkeen yllä luetellut Pro-ominaisuudet lakkaavat toimimasta, Bucketeer palaa ilmaisversioon eikä mitään veloiteta. Elinikäinen Pro on kertaosto hintaan %2$@."
+            "value" : "Kokeile Prota maksutta %1$#@days@. Sitten Pro-ominaisuudet poistuvat käytöstä ja maksuton versio jää käyttöön. Sinua ei veloiteta. Voit pitää Pron kertamaksulla %2$@."
           },
           "substitutions" : {
             "days" : {
@@ -83875,7 +84006,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L'essai est gratuit et dure %1$#@days@. Ensuite, les fonctions Pro listées ci-dessus cessent de fonctionner, Bucketeer revient à la version gratuite et rien n'est facturé. Pro à vie est un achat unique au prix de %2$@."
+            "value" : "Essayez Pro gratuitement pendant %1$#@days@. Ensuite, les fonctions Pro se désactivent et vous gardez la version gratuite. Aucun prélèvement. Pour conserver Pro, payez %2$@ une seule fois."
           },
           "substitutions" : {
             "days" : {
@@ -83903,7 +84034,7 @@
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A próbaidőszak ingyenes, és %1$#@days@ tart. Utána a fent felsorolt Pro funkciók nem működnek tovább, a Bucketeer visszaáll az ingyenes verzióra, és semmit sem kell fizetni. A Pro örök licenc egyszeri vásárlás, ára %2$@."
+            "value" : "Próbálja ki a Pro verziót %1$#@days@ ingyen. Ezután a Pro funkciók kikapcsolnak, és az ingyenes verzió marad. Nem terheljük meg a számláját. A Pro egyszeri %2$@ díjért megtartható."
           },
           "substitutions" : {
             "days" : {
@@ -83931,7 +84062,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La prova è gratuita e dura %1$#@days@. Poi le funzioni Pro elencate sopra smettono di funzionare, Bucketeer torna alla versione gratuita e non viene addebitato nulla. Pro a vita è un acquisto unico a %2$@."
+            "value" : "Prova Pro gratis per %1$#@days@. Poi le funzioni Pro si disattivano e continui con la versione gratuita, senza addebiti. Per mantenere Pro, paga %2$@ una sola volta."
           },
           "substitutions" : {
             "days" : {
@@ -83959,7 +84090,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "トライアルは無料で、期間は %1$#@days@です。終了後は上記の Pro 機能が使えなくなり、Bucketeer は無料バージョンに戻ります。料金は一切かかりません。Pro 永久版は %2$@ の買い切りです。"
+            "value" : "Pro を %1$#@days@無料でお試しください。期間終了後は Pro 機能が無効になり、無料版に戻ります。料金はかかりません。Pro を引き続き使うには、%2$@ で一度だけ購入します。"
           },
           "substitutions" : {
             "days" : {
@@ -83981,7 +84112,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "체험판은 무료이며 %1$#@days@ 동안 이용할 수 있습니다. 체험 기간이 끝나면 위에 나열된 Pro 기능이 더 이상 작동하지 않고 Bucketeer는 무료 버전으로 돌아가며, 요금은 청구되지 않습니다. Pro 평생 이용권은 %2$@의 일회성 구입입니다."
+            "value" : "Pro를 %1$#@days@ 동안 무료로 사용해 보세요. 이후 Pro 기능은 꺼지고 무료 버전으로 돌아갑니다. 요금은 청구되지 않습니다. Pro를 계속 사용하려면 %2$@에 한 번만 구입하세요."
           },
           "substitutions" : {
             "days" : {
@@ -84003,7 +84134,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Prøveperioden er gratis og varer i %1$#@days@. Deretter slutter Pro-funksjonene ovenfor å virke, Bucketeer går tilbake til gratisversjonen, og ingenting belastes. Pro Livstid er et engangskjøp til %2$@."
+            "value" : "Prøv Pro gratis i %1$#@days@. Deretter slås Pro-funksjonene av og du beholder gratisversjonen. Du blir ikke belastet. Behold Pro for en engangssum på %2$@."
           },
           "substitutions" : {
             "days" : {
@@ -84031,7 +84162,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "De proefperiode is gratis en duurt %1$#@days@. Daarna werken de hierboven genoemde Pro-functies niet meer, gaat Bucketeer terug naar de gratis versie en wordt er niets in rekening gebracht. Pro voor altijd is een eenmalige aankoop van %2$@."
+            "value" : "Probeer Pro %1$#@days@ gratis. Daarna worden de Pro-functies uitgeschakeld en houd je de gratis versie. Er wordt niets afgeschreven. Voor eenmalig %2$@ kun je Pro houden."
           },
           "substitutions" : {
             "days" : {
@@ -84059,7 +84190,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Okres próbny jest bezpłatny i trwa %1$#@days@. Potem wymienione powyżej funkcje Pro przestają działać, Bucketeer wraca do wersji bezpłatnej i nie są naliczane żadne opłaty. Pro na zawsze to jednorazowy zakup za %2$@."
+            "value" : "Testuj Pro bezpłatnie przez %1$#@days@. Potem funkcje Pro wyłączą się i pozostanie bezpłatna wersja. Nie pobierzemy żadnej opłaty. Aby zachować Pro, zapłać %2$@ tylko raz."
           },
           "substitutions" : {
             "days" : {
@@ -84099,7 +84230,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A avaliação é gratuita e dura %1$#@days@. Depois, os recursos Pro listados acima deixam de funcionar, o Bucketeer volta para a versão gratuita e nada é cobrado. O Pro Vitalício é uma compra única de %2$@."
+            "value" : "Experimente o Pro grátis por %1$#@days@. Depois, os recursos Pro são desativados e você continua na versão gratuita, sem cobranças. Para manter o Pro, pague %2$@ uma única vez."
           },
           "substitutions" : {
             "days" : {
@@ -84127,7 +84258,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O período experimental é gratuito e dura %1$#@days@. Depois, as funções Pro indicadas acima deixam de funcionar, o Bucketeer volta à versão gratuita e nada é cobrado. O Pro Vitalício é uma compra única de %2$@."
+            "value" : "Experimente o Pro grátis durante %1$#@days@. Depois, as funções Pro são desativadas e continua com a versão gratuita, sem qualquer cobrança. Para manter o Pro, pague %2$@ uma única vez."
           },
           "substitutions" : {
             "days" : {
@@ -84155,7 +84286,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Пробный период бесплатный и длится %1$#@days@. После этого перечисленные выше функции Pro перестанут работать, Bucketeer вернётся к бесплатной версии, никаких списаний не будет. Pro навсегда стоит %2$@, оплата один раз."
+            "value" : "Попробуйте Pro бесплатно на %1$#@days@. Затем функции Pro отключатся, и у вас останется бесплатная версия. Деньги не спишутся. Чтобы сохранить Pro, заплатите %2$@ один раз."
           },
           "substitutions" : {
             "days" : {
@@ -84195,7 +84326,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Provperioden är gratis och varar i %1$#@days@. Därefter slutar Pro-funktionerna ovan att fungera, Bucketeer återgår till gratisversionen och inget debiteras. Pro Livstid är ett engångsköp för %2$@."
+            "value" : "Prova Pro gratis i %1$#@days@. Sedan stängs Pro-funktionerna av och du behåller gratisversionen. Inget dras från ditt konto. Behåll Pro för en engångskostnad på %2$@."
           },
           "substitutions" : {
             "days" : {
@@ -84223,7 +84354,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deneme ücretsizdir ve %1$#@days@ sürer. Sonrasında yukarıda listelenen Pro özellikleri çalışmayı durdurur, Bucketeer ücretsiz sürüme döner ve hiçbir ücret alınmaz. Ömür Boyu Pro, %2$@ tutarında tek seferlik bir satın almadır."
+            "value" : "Pro’yu %1$#@days@ ücretsiz dene. Sonra Pro özellikleri kapanır ve ücretsiz sürüme dönersin. Ücret alınmaz. Pro’yu kullanmaya devam etmek için bir kez %2$@ öde."
           },
           "substitutions" : {
             "days" : {

@@ -162,20 +162,11 @@ struct AddEditAccountSheet: View {
             TextField("account.field.name", text: $name)
                 .textContentType(.nickname)
 
-            Picker("account.field.provider", selection: $provider) {
-                ForEach(S3Provider.allCases, id: \.self) { p in
-                    Label {
-                        Text(p.localizedDisplayName)
-                    } icon: {
-                        Image(systemName: p.iconSystemName)
-                    }
-                    .tag(p)
+            providerPicker
+                .onChange(of: provider) { _, newValue in
+                    guard hasHydrated else { return }
+                    applyProviderDefaults(for: newValue)
                 }
-            }
-            .onChange(of: provider) { _, newValue in
-                guard hasHydrated else { return }
-                applyProviderDefaults(for: newValue)
-            }
 
             if !provider.hidesRegionPicker {
                 if let regions = provider.fixedRegions {
@@ -296,6 +287,56 @@ struct AddEditAccountSheet: View {
             } label: {
                 Text("account.section.advanced")
             }
+        }
+    }
+
+    @ViewBuilder
+    private var providerPicker: some View {
+        if isEditing {
+            Picker("account.field.provider", selection: $provider) {
+                ForEach(S3Provider.allCases, id: \.self) { option in
+                    Label(option.localizedDisplayName, systemImage: option.iconSystemName).tag(option)
+                }
+            }
+        } else {
+            VStack(alignment: .leading, spacing: 10) {
+                Text("account.field.provider")
+                    .accessibilityHidden(true)
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 3), spacing: 8) {
+                    ForEach(S3Provider.allCases, id: \.self) { option in
+                        let selected = option == provider
+                        Button {
+                            provider = option
+                        } label: {
+                            VStack(spacing: 5) {
+                                Image(systemName: option.iconSystemName)
+                                    .font(.title3)
+                                    .foregroundStyle(.accentInk)
+                                    .accessibilityHidden(true)
+                                Text(option.localizedDisplayName)
+                                    .font(.callout.weight(selected ? .semibold : .regular))
+                                    .multilineTextAlignment(.center)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                            .frame(maxWidth: .infinity, minHeight: 52)
+                            .padding(4)
+                            .background(selected ? Color.honey.opacity(0.16) : Color.secondary.opacity(0.06),
+                                        in: RoundedRectangle(cornerRadius: 10))
+                            .overlay {
+                                if selected {
+                                    RoundedRectangle(cornerRadius: 10).stroke(.accentInk, lineWidth: 1.5)
+                                }
+                            }
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityAddTraits(selected ? .isSelected : [])
+                    }
+                }
+                .accessibilityElement(children: .contain)
+                .accessibilityLabel("account.field.provider")
+            }
+            .padding(.vertical, 4)
         }
     }
 

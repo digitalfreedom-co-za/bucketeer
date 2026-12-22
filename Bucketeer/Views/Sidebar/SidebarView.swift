@@ -18,7 +18,7 @@ struct SidebarView: View {
     @Bindable var viewModel: AccountListViewModel
     @Binding var selection: SidebarSelection?
     @Environment(AppContainer.self) private var container
-    @State private var showingAddSheet: Bool = false
+    @Binding var showingAddSheet: Bool
     @State private var editingAccount: S3Account?
     @State private var pendingDeletion: S3Account?
     @State private var deletionKeyCount = 0
@@ -142,20 +142,6 @@ struct SidebarView: View {
         .sheet(isPresented: $showingPaywall) {
             PaywallSheet(feature: nil)
                 .environment(container)
-        }
-        .sheet(isPresented: $showingAddSheet) {
-            AddEditAccountSheet(
-                mode: .create,
-                onSave: { account, credentials in
-                    await viewModel.save(account: account, credentials: credentials)
-                },
-                onTest: { account, credentials in
-                    await viewModel.testConnection(account: account, credentials: credentials)
-                },
-                onLoadCredentials: { id in
-                    try await viewModel.loadCredentials(for: id)
-                }
-            )
         }
         .sheet(item: $editingAccount) { account in
             AddEditAccountSheet(

@@ -12,6 +12,7 @@ import BucketeerCore
 struct ContentView: View {
     @Environment(AppContainer.self) private var container
     @State private var sidebarSelection: SidebarSelection? = nil
+    @State private var showingAddSheet = false
     @State private var paywallFeature: EntitlementManager.ProFeature?
     @State private var showingPaywall: Bool = false
 
@@ -20,7 +21,8 @@ struct ContentView: View {
         return NavigationSplitView {
             SidebarView(
                 viewModel: container.accountListViewModel,
-                selection: $sidebarSelection
+                selection: $sidebarSelection,
+                showingAddSheet: $showingAddSheet
             )
             .navigationSplitViewColumnWidth(min: 220, ideal: 260, max: 360)
         } content: {
@@ -32,6 +34,18 @@ struct ContentView: View {
         }
         .onChange(of: sidebarSelection) { _, new in
             handleSelectionChange(new)
+        }
+        .sheet(isPresented: $showingAddSheet) {
+            let accounts = container.accountListViewModel
+            AddEditAccountSheet(
+                mode: .create,
+                onSave: { account, credentials in
+                    await accounts.save(account: account, credentials: credentials)
+                },
+                onTest: { account, credentials in
+                    await accounts.testConnection(account: account, credentials: credentials)
+                }
+            )
         }
         .sheet(isPresented: $showingPaywall) {
             PaywallSheet(feature: paywallFeature)
@@ -171,16 +185,65 @@ struct ContentView: View {
     private var browserPane: some View {
         let vm = container.browserViewModel
         if vm.account == nil {
-            ContentUnavailableView {
-                Label("empty.no-account.title",
-                      systemImage: "externaldrive.badge.questionmark")
-            } description: {
-                Text("empty.no-account.message")
-            }
+            accountWelcome
         } else if vm.bucket == nil {
             BucketListView(viewModel: vm)
         } else {
             ObjectListView(viewModel: vm)
+        }
+    }
+
+    private var accountWelcome: some View {
+        let accounts = container.accountListViewModel.accounts
+        return VStack(spacing: 18) {
+            BucketeerIcon(size: 112)
+            VStack(spacing: 8) {
+                Text("empty.no-account.title")
+                    .font(.title.bold())
+                    .accessibilityAddTraits(.isHeader)
+                Text("empty.no-account.message")
+                    .foregroundStyle(.secondary)
+                    .lineSpacing(2)
+            }
+            .multilineTextAlignment(.center)
+            .fixedSize(horizontal: false, vertical: true)
+            if accounts.isEmpty {
+                Button {
+                    showingAddSheet = true
+                } label: {
+                    Label("action.add-account", systemImage: "plus")
+                        .font(.headline)
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 4)
+                }
+                .buttonStyle(.honeyProminent)
+                .controlSize(.large)
+                Label("empty.no-account.keychain", systemImage: "key.fill")
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            } else {
+                Menu("empty.no-account.select") {
+                    ForEach(accounts) { account in
+                        Button {
+                            sidebarSelection = .account(account.id)
+                        } label: {
+                            Label(account.name, systemImage: account.provider.iconSystemName)
+                        }
+                    }
+                }
+                .fixedSize()
+                .controlSize(.large)
+            }
+        }
+        .frame(maxWidth: 350)
+        .padding(24)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background {
+            RadialGradient(
+                colors: [Color.honey.opacity(0.13), .clear],
+                center: UnitPoint(x: 0.5, y: 0.35), startRadius: 28, endRadius: 210
+            )
         }
     }
 
