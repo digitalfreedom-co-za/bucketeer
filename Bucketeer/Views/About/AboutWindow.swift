@@ -152,7 +152,7 @@ struct AboutWindow: View {
                 .padding(.top, 6)
             VStack(alignment: .leading, spacing: 2) {
                 Text("about.publisher.entity")
-                Text(verbatim: "30 N Gould St, Ste N, Sheridan, WY 82801, United States")
+                Text(verbatim: "30 N Gould St #71930, Sheridan, WY 82801, United States")
                     .foregroundStyle(.secondary)
                 Text("about.publisher.legalForm")
                     .foregroundStyle(.secondary)

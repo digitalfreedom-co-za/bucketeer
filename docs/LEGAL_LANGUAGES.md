@@ -34,18 +34,18 @@ Recorded exclusions, nothing beyond them:
 | France | Not offered in v1.0 | `docs/EXPORT_COMPLIANCE.md` |
 | Every other storefront Apple serves | Offered according to the documents above | same |
 
-The live storefront list in App Store Connect has **not been verified**. The
-21 UI locales of the app (including Russian and Turkish) and the languages of
-the website are no proof that the app is sold in a market where that language
-is spoken.
+[App Store Connect availability](AVAILABILITY.md) matched the 170
+selected storefronts for the app and both purchases on 22 December 2026.
+The app has 21 interface locales. Website and interface translations do
+not determine where Apple distributes the app.
 
 ## Matrix
 
 | Document | en | de | Other languages |
 |---|---|---|---|
-| Privacy Policy (`PRIVACY_POLICY.md`, `PRIVACY_POLICY.de.md`) | yes | yes | pending the verified storefront list |
-| EULA (`EULA.md`, `EULA.de.md`) | yes | yes | pending the verified storefront list |
-| Impressum (`IMPRESSUM.md`, `IMPRESSUM.de.md`) | yes | yes | pending the verified storefront list |
+| Privacy Policy (`PRIVACY_POLICY.md`, `PRIVACY_POLICY.de.md`) | yes | yes | language requirements under review |
+| EULA (`EULA.md`, `EULA.de.md`) | yes | yes | language requirements under review |
+| Impressum (`IMPRESSUM.md`, `IMPRESSUM.de.md`) | yes | yes | language requirements under review |
 | License (`LICENSE.md`) | yes | no | English only: the license of the published source code, not a consumer contract |
 | Open Source Notices (`OPEN_SOURCE_NOTICES.md`) | yes | no | English only: third-party license texts that are reproduced as published |
 
@@ -65,12 +65,14 @@ Each English document starts with a header such as:
 
 The Bucketeer texts are product adaptations of the legal repo baselines
 (`shared/PRIVACY_POLICY.en.md`, `apps/documents/EULA.en.md`,
-`website/IMPRESSUM.en.md`). Which baseline version they were derived from was
-not recorded; the header names the version the legal repo carries at
-b938e59 for reference only. Version 1.0.0 is the first versioned state of the
-Bucketeer text. Each German file names the English doc-id and version it
-translates and is marked `review: not counsel-reviewed`. AI legal review
-(Anwalt role) completed 2026-11-09; not a licensed counsel review. The in-app renderer
+`website/IMPRESSUM.en.md`). Which baseline version the 1.0.x texts were derived
+from was not recorded. Since version 1.1.0 the header names the legal commit
+and document versions the text was aligned to, for example
+`aligned to legal 7644558 (PRIVACY_POLICY 2.5.0 / EULA 1.4.0 / IMPRESSUM 1.5.1)`.
+Version 1.0.0 is the first versioned state of the Bucketeer text. Each German file names the English doc-id and version it
+translates and is marked `review: not counsel-reviewed`. The current mailing
+address comes from the operating company entry in `legal/README.md` at
+`d4c57bb` and applies to all languages. The in-app renderer
 skips single-line HTML comments, so the headers are not shown to the reader.
 
 When an English document changes, bump its version, update the German sibling
@@ -79,12 +81,11 @@ sync.
 
 ## Open questions
 
-- The verified storefront and language list from App Store Connect. Until it is
-  known, only `en` and `de` are generated.
-- Counsel review of the German texts before they are published. AI legal
-  review (Anwalt role) completed 2026-11-09; not a licensed counsel review.
-- Whether further languages are required once the list is known. The
-  localization policy names `cs da de el es fi fr hu it ja ko nb nl pl pt sv tr`
-  as the store tier. French in particular may be needed for consumers in
-  Belgium, Switzerland or Quebec even though France itself is excluded, if those
-  storefronts are offered.
+- Have counsel review the German texts before publication. The preliminary
+  check on 9 November 2026 did not constitute a review by counsel.
+- Confirm the required translations for the 170 selected storefronts.
+  The localization policy lists `cs da de el es fi fr hu it ja ko nb nl pl pt sv tr`
+  for the store tier. Review French for Belgium, Switzerland and Canada
+  independently of the exclusion of France.
+- Confirm the effective dates in the release build and the website copies
+  before publication. The dates in PR #94 were planned for 10 December.

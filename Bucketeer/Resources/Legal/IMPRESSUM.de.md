@@ -1,11 +1,11 @@
-<!-- doc-id: BUCKETEER_IMPRESSUM | lang: de | area: app | version: 1.0.1 | valid-from: 2026-11-09 | translation-of: BUCKETEER_IMPRESSUM en 1.0.1 (IMPRESSUM.md) | review: not counsel-reviewed; AI legal review (Anwalt role) completed 2026-11-09, not a licensed counsel review | owner: Marcel R. G. Berger -->
+<!-- doc-id: BUCKETEER_IMPRESSUM | lang: de | area: app | version: 1.1.0 | valid-from: 2026-12-10 | translation-of: BUCKETEER_IMPRESSUM en 1.1.0 (IMPRESSUM.md) | baseline: legal 7644558 (PRIVACY_POLICY 2.5.0 / EULA 1.4.0 / IMPRESSUM 1.5.1), via the English text | review: not counsel-reviewed; preliminary review 2026-11-09 | mailing address: legal d4c57bb | owner: Marcel R. G. Berger -->
 # Impressum
 
 *Angaben gemäß § 5 DDG (Digitale-Dienste-Gesetz) und den anwendbaren
 internationalen Offenlegungspflichten.*
 
 **Anwendung**: Bucketeer für macOS
-**Stand**: 9. November 2026
+**Stand**: 10. Dezember 2026
 
 ---
 
@@ -17,7 +17,7 @@ betreibende juristische Person (Diensteanbieter im Sinne des § 5 DDG) ist:
 [Warum ist der Anbieter eine US-LLC?](https://getbucketeer.app/de/warum-llc/)
 
 DigitalFreedom Global LLC
-30 N Gould St, Ste N
+30 N Gould St #71930
 Sheridan, WY 82801
 United States
 
@@ -96,10 +96,13 @@ journalistisch-redaktionelles Angebot im Sinne des § 18 Abs. 2 MStV.
 ## 6. Vertriebsweg
 
 Bucketeer wird ausschließlich über den Apple Mac App Store vertrieben.
-Apple wickelt den Kauf von Bucketeer Pro ab. In der EU/im EWR, im
-Vereinigten Königreich, in der Schweiz und in der Türkei verkauft Apple
-im eigenen Namen; in allen anderen Storefronts verkauft Apple als
-Vertreter des Anbieters.
+Apple wickelt den Kauf von Bucketeer Pro ab. In den Vereinigten
+Staaten, Kanada, Australien, Neuseeland, Japan, Lateinamerika, der
+Karibik und auf den Bermudas handelt Apple als Vertreter des Anbieters
+und verkauft in dessen Namen. In allen anderen Storefronts verkauft
+Apple im eigenen Namen, und zwar über die Apple Services Pte. Ltd. oder
+die Apple Distribution International Ltd.; welche wo gilt, nennt
+Abschnitt 4 des **Endbenutzer-Lizenzvertrags**.
 
 Der Quellcode ist auf https://github.com/digitalfreedom-co-za/bucketeer
 veröffentlicht, und zwar unter der Source-Available License, die im
@@ -178,7 +181,7 @@ Schwelle für eine Pflichtbenennung nach Art. 37 DSGVO nicht.
 **Verantwortlich für den Datenschutz**
 
 DigitalFreedom Global LLC
-30 N Gould St, Ste N
+30 N Gould St #71930
 Sheridan, WY 82801
 United States
 data-protection@digitalfreedom.co.za

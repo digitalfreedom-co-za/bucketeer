@@ -100,7 +100,7 @@ remain unaffected.
 For permissions beyond this License:
 
 DigitalFreedom Global LLC (trading as DigitalFreedom)
-30 N Gould St, Ste N
+30 N Gould St #71930
 Sheridan, WY 82801
 United States
 hello@digitalfreedom.co.za

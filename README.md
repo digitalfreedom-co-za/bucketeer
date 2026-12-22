@@ -164,7 +164,7 @@ without any charge, and the Pro Lifetime price.
 Requirements:
 
 - macOS 15.8 or later
-- Xcode 16 or later (Swift 6 strict concurrency)
+- Xcode with Swift 6 strict concurrency (verified with Xcode 27.2)
 
 ```bash
 git clone https://github.com/digitalfreedom-co-za/bucketeer.git
@@ -253,6 +253,6 @@ the steps to reproduce.
 ## Publisher
 
 DigitalFreedom Global LLC
-30 N Gould St, Ste N, Sheridan, WY 82801, United States
+30 N Gould St #71930, Sheridan, WY 82801, United States
 Contact: hello@digitalfreedom.co.za
 Website: https://digitalfreedom.co.za
