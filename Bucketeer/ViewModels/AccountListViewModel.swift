@@ -86,7 +86,9 @@ final class AccountListViewModel {
     /// existing Keychain entry is left untouched and any non-empty
     /// fields from `credentials` are merged on top. This is the edit
     /// path where the user changes only metadata without re-entering
-    /// the secret.
+    /// the secret. If the merged result still lacks the secret (or the
+    /// access key, outside Azure), nothing is written and
+    /// `credentialsMissing` is returned.
     @discardableResult
     func save(account: S3Account, credentials: AccountCredentials) async -> BucketeerError? {
         // Snapshot any existing credentials *before* the new save so
@@ -114,6 +116,13 @@ final class AccountListViewModel {
             existing: previousCredentials,
             form: credentials
         )
+        // Nothing (or only blank keys) stored and the form left blank:
+        // storing that would report success and then fail every request
+        // as an authentication error. Write nothing instead.
+        guard Self.isComplete(effective, provider: account.provider) else {
+            self.error = .credentialsMissing
+            return .credentialsMissing
+        }
 
         do {
             try await keychainStore.save(effective, for: account.id)
@@ -275,6 +284,9 @@ final class AccountListViewModel {
             return .unknown(message: error.localizedDescription)
         }
         let effective = Self.mergeCredentials(existing: existing, form: credentials)
+        guard Self.isComplete(effective, provider: account.provider) else {
+            return .credentialsMissing
+        }
         do {
             switch account.provider.family {
             case .s3:
@@ -311,9 +323,23 @@ final class AccountListViewModel {
     ) -> AccountCredentials {
         guard let existing else { return form }
         return AccountCredentials(
-            accessKey: form.accessKey.isEmpty ? existing.accessKey : form.accessKey,
-            secretKey: form.secretKey.isEmpty ? existing.secretKey : form.secretKey,
+            accessKey: isBlank(form.accessKey) ? existing.accessKey : form.accessKey,
+            secretKey: isBlank(form.secretKey) ? existing.secretKey : form.secretKey,
             sessionToken: form.sessionToken ?? existing.sessionToken
         )
+    }
+
+    /// Whether the credentials can sign a request. Azure derives its
+    /// access key from the storage-account name, so only the secret is
+    /// required there; every other provider needs both keys.
+    nonisolated static func isComplete(_ credentials: AccountCredentials, provider: S3Provider) -> Bool {
+        if isBlank(credentials.secretKey) { return false }
+        if provider.hidesAccessKeyField { return true }
+        return !isBlank(credentials.accessKey)
+    }
+
+    /// Empty or whitespace-only — treated as "not entered".
+    nonisolated static func isBlank(_ value: String) -> Bool {
+        value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
 }

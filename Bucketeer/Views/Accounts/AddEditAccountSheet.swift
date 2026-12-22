@@ -48,6 +48,13 @@ struct AddEditAccountSheet: View {
     @State private var isRevealing: Bool = false
     @State private var revealError: String?
     @State private var secretsRevealed: Bool = false
+    // Keep only field availability. Showing the actual values requires authentication.
+    @State private var storedKeys: (access: Bool, secret: Bool)?
+
+    private var storedCredentialsMissing: Bool {
+        guard let storedKeys else { return false }
+        return !storedKeys.secret || (!provider.hidesAccessKeyField && !storedKeys.access)
+    }
 
     private enum TestResult: Equatable {
         case success
@@ -67,20 +74,10 @@ struct AddEditAccountSheet: View {
     private var isSaveDisabled: Bool {
         if isSaving { return true }
         let nameOK = !name.trimmingCharacters(in: .whitespaces).isEmpty
-        // In edit mode, blank credentials are allowed and mean
-        // "keep what's already in the Keychain". In create mode the
-        // required fields depend on the provider — Azure derives its
-        // accessKey from the accountID field, so only the secret is
-        // mandatory there.
-        let credsOK: Bool
-        if isEditing {
-            credsOK = true
-        } else if provider.hidesAccessKeyField {
-            credsOK = !secretKey.isEmpty
-        } else {
-            credsOK = !accessKey.trimmingCharacters(in: .whitespaces).isEmpty
-                && !secretKey.isEmpty
-        }
+        if isEditing && onLoadCredentials != nil && storedKeys == nil { return true }
+        let credsOK = (isEditing && !storedCredentialsMissing) ||
+            (!AccountListViewModel.isBlank(secretKey) &&
+                (provider.hidesAccessKeyField || !AccountListViewModel.isBlank(accessKey)))
         let regionOK = provider.hidesRegionPicker
             || !region.trimmingCharacters(in: .whitespaces).isEmpty
         let accountIDOK = !provider.requiresAccountID
@@ -152,6 +149,7 @@ struct AddEditAccountSheet: View {
                 }
             }
             .onAppear(perform: hydrate)
+            .task { await checkStoredCredentials() }
         }
         .frame(minWidth: 520, minHeight: 600)
     }
@@ -247,7 +245,16 @@ struct AddEditAccountSheet: View {
                 text: $secretKey
             )
 
-            if isEditing && !secretsRevealed && onLoadCredentials != nil {
+            if isEditing && storedCredentialsMissing {
+                Label(
+                    BucketeerError.credentialsMissing.errorDescription ?? "",
+                    systemImage: "key.slash"
+                )
+                .font(.footnote)
+                .foregroundStyle(.orange)
+            }
+
+            if isEditing && storedKeys != nil && !secretsRevealed && !storedCredentialsMissing && onLoadCredentials != nil {
                 Button {
                     Task { await revealStoredCredentials() }
                 } label: {
@@ -257,7 +264,7 @@ struct AddEditAccountSheet: View {
                 .disabled(isRevealing)
             }
 
-            if isEditing && !secretsRevealed {
+            if isEditing && storedKeys != nil && !secretsRevealed && !storedCredentialsMissing {
                 Text("account.note.credentialsKept")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
@@ -323,6 +330,18 @@ struct AddEditAccountSheet: View {
         } else {
             region = provider.defaultRegion
             usesPathStyle = provider.usesPathStyleByDefault
+        }
+    }
+
+    private func checkStoredCredentials() async {
+        guard let existing = existingAccount, let onLoadCredentials else { return }
+        do {
+            let stored = try await onLoadCredentials(existing.id)
+            storedKeys = (!AccountListViewModel.isBlank(stored.accessKey), !AccountListViewModel.isBlank(stored.secretKey))
+        } catch BucketeerError.credentialsMissing {
+            storedKeys = (false, false)
+        } catch {
+            saveError = error.localizedDescription
         }
     }
 
