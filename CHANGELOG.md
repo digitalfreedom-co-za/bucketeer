@@ -14,6 +14,14 @@ before that is internal phase work on the `development` branch.
 ## [Unreleased] — `development` branch
 
 ### Release candidate
+- First launch shows how to connect storage and where to find saved
+  credentials. The account sheet puts all nine provider options in view.
+- A Lifetime purchase now replaces an active trial immediately. Refunded
+  purchases stay revoked if StoreKit delivers an older copy again.
+- The Pro sheet explains how the optional trial ends. Sync results and
+  version dates have more room in the Mac interface.
+- The app and website share the reviewed English and German legal texts
+  and current mailing address.
 - Bucketeer Pro Lifetime is a one-time purchase with Family Sharing.
   Germany sets the €24.99 base price. The paywall shows the local
   App Store price. The optional 14-day trial stays free.

@@ -11,8 +11,8 @@ Store; what's below is the developer / contributor workflow.
 | Tool | Minimum | Used for |
 |---|---|---|
 | **macOS** | 15.8 | Runtime (deployment target of every target and of BucketeerCore) |
-| **Xcode** | 16.0 | Build the host app + extension targets |
-| **Swift toolchain** | 6.0 | Bundled with Xcode 16; `swift test` for the Core package |
+| **Xcode** | Project verified with 27.2 | Build the host app and extension, including Icon Composer assets |
+| **Swift toolchain** | 6.0 | `swift test` for the Core package |
 | **Apple Developer account** | Free for local debug, paid for shared App Group / Keychain / IAP work | Code signing for any signed run |
 | Optional: **jq, python3** | system-default | The legal-doc and translation merge scripts use both |
 
@@ -81,7 +81,20 @@ xcodebuild -project Bucketeer.xcodeproj -scheme Bucketeer \
   Keychain (`InMemoryKeychain`) and object store (`InMemoryS3Browser`,
   shared with the Core tests) keeps tests away from real data, the
   Keychain and real accounts.
+- Two tests need a separate signed macOS test application registered with
+  Launch Services. The unhosted `xctest` tool skips both explicitly.
+  Run `SheetRenderTests/testPaywallWithStoreKitProducts` and
+  `EntitlementPurchaseTests/testLifetimeImmediatelyReplacesTrialAndSurvivesRestore`
+  separately with that host. Give the runner its own bundle identifier
+  and use the test bundle's local StoreKit configuration. The second test
+  needs a window for StoreKit even with purchase dialogs disabled.
+  Check the runner's execution and skip counts. An unsigned CI run on
+  its own does not verify purchases.
 - The target is created by `scripts/add_test_target.rb`.
+
+The pull request workflow runs Core, builds the unsigned Mac app and
+runs the unhosted bundle on `macos-26`. A separate workflow invokes the
+organization's commit policy. Signing and distribution use Xcode Cloud.
 
 ---
 

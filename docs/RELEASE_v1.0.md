@@ -1,8 +1,25 @@
 # Bucketeer 1.0 release checklist
 
-**Hold submission.** The signed candidate, end-to-end checks and
-store updates are outstanding. Record the final go or no-go on
+**Hold submission.** TestFlight, the remaining signed smoke checks,
+the store update and explicit approval are outstanding. Record the decision on
 [#23](https://github.com/digitalfreedom-co-za/bucketeer/issues/23).
+
+## Local checks, 22–23 December 2026
+
+| Scope | Results and remaining work |
+|---|---|
+| Core and app (#17) | Core passed 300 tests in 53 suites. The unhosted Xcode run passed 80 tests. Both StoreKit tests skipped by the unhosted bundle passed in a [separate signed runner](DEVELOPER_SETUP.md#host-app-bucketeertests). |
+| Archive (#17, #19) | Xcode 27.2 archived version 1.0 (local build 1) with Apple Development signing. The host and embedded File Provider passed strict signature verification for arm64 and x86_64. The shared App Group and Keychain groups, sandbox, provisioning profiles, privacy manifests, 21 localizations, icon and all bundled legal files were verified. The test bundle, local StoreKit configuration and screenshot launch flags are absent. A distribution build is still required. |
+| StoreKit (#17, #24) | The upgrade from an active trial now grants Lifetime immediately. The signed local purchase test covers reloading entitlements, restoring purchases and replaying an old purchase after a refund. An optimized local run also checked expired access with the Debug bypass disabled. Real Family Sharing still needs a second eligible account. |
+| Civo (#18) | The app's S3 client found only the review bucket, three document versions, two example tags and the nested PDF folder. A disposable 1 MiB write and read matched byte for byte. Only that new object version was removed. Its version list was then empty. Credentials were held in memory. The local note draft plus the two private key lines measured 3,316 UTF-8 bytes in memory. Confirm final formatting in the private editor. Relaunch with Keychain persistence remains open. |
+| Store assets (#20, #22) | [Local listings](APP_STORE_METADATA.md), TestFlight instructions and ten [desktop images](../scripts/screenshots/README.md) per locale are ready for review in 21 locales, including Turkish. The 210 PNGs are 2880 × 1800. Prices stay out of the public carousel. The purchase review image is separate. |
+| Website | Local `getbucketeer.app.website` revision `3e0c063` passed the build, 25,314 internal link checks and 262 sitemap URL checks. All 20 locales use the pre-release tour. Switch `APP_RELEASED` only once the store listing is public. |
+| Documents (#93, #97) | Both languages use the reviewed PR #94 wording at `4745328` with the mailing address from `legal` at `d4c57bb`. The website was regenerated with `npm run sync:legal`. Reconfirm the planned 10 December document dates, insurance scope, outstanding #95 decisions and the [support period](SUPPORT_AND_UPDATE.md) before publication. |
+| Contacts (#92) | App Review and beta review contacts matched the requested fields on 23 December. Both TestFlight feedback localizations still need correction. Confirm marketing and privacy links after the approved website is live. |
+| Delivery (#19) | Branch triggers are configured. The internal group allows all builds but its build list still lacked 96 and 105 on 23 December. An external group entry for beta build 97 did not establish automatic assignment. Verify workflow 02 → internal and 03 → external on the next authorized builds. |
+
+The local checks did not change the active store listing. The snapshot
+below describes the store state before the new assets and local fixes.
 
 ## App Store Connect snapshot, 22 December 2026
 
@@ -19,8 +36,8 @@ store updates are outstanding. Record the final go or no-go on
 
 Use macOS 15.8 or later and the shared `Bucketeer` scheme. Start with
 [focused tests](DEVELOPER_SETUP.md#3-run-the-tests). For a candidate,
-run the release preflight and create an unsigned archive for packaging
-checks in a temporary directory.
+run the preflight and archive using local signing identities and profiles.
+Use `CODE_SIGNING_ALLOWED=NO` only for unsigned packaging checks.
 
 ```sh
 sh scripts/preflight.sh
@@ -28,7 +45,7 @@ work="$(mktemp -d "$TMPDIR/bucketeer-release.XXXXXX")"
 xcodebuild -project Bucketeer.xcodeproj -scheme Bucketeer \
   -configuration Release -destination 'generic/platform=macOS' \
   -archivePath "$work/Bucketeer.xcarchive" -derivedDataPath "$work/DerivedData" \
-  CODE_SIGNING_ALLOWED=NO archive
+  archive
 ```
 
 Check the icon, version, privacy manifests, embedded File Provider and
