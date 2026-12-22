@@ -7,10 +7,13 @@
 
 import Foundation
 
-/// Static configuration shared between host app, future File Provider
+/// Static configuration shared between host app, File Provider
 /// extension, and any helper. Lives here as compile-time constants —
 /// these values match what's encoded in `Info.plist` and `.entitlements`.
 public enum AppEnvironment {
+    public static let supportPortalURL = URL(string: "https://support.apps.digitalfreedom.co.za")!
+
+
     /// App Group container shared with the File Provider extension.
     /// Backs the SwiftData store so the extension can read account
     /// metadata.

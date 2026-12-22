@@ -6,6 +6,7 @@
 //
 
 import AppKit
+import BucketeerCore
 import SwiftUI
 
 extension Notification.Name {
@@ -16,6 +17,7 @@ extension Notification.Name {
 }
 
 struct AboutWindow: View {
+    @State private var showsBuildInfo = false
     @State private var selectedSection: Section = .about
 
     enum Section: String, CaseIterable, Identifiable {
@@ -71,6 +73,14 @@ struct AboutWindow: View {
         }
     }
 
+    private var buildSource: String {
+        guard let branch = Bundle.main.object(forInfoDictionaryKey: "BuildBranch") as? String,
+              !branch.isEmpty else { return "local build" }
+        guard let commit = Bundle.main.object(forInfoDictionaryKey: "BuildCommit") as? String,
+              !commit.isEmpty else { return branch }
+        return "\(branch) · \(commit)"
+    }
+
     // MARK: - Header
 
     @ViewBuilder
@@ -80,6 +90,7 @@ struct AboutWindow: View {
                 .resizable()
                 .interpolation(.high)
                 .frame(width: 96, height: 96)
+                .onTapGesture(count: 2) { showsBuildInfo.toggle() }
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 4) {
                 Text(appName)
@@ -88,6 +99,10 @@ struct AboutWindow: View {
                 Text("about.version.\(version).build.\(build)")
                     .foregroundStyle(.secondary)
                     .font(.callout)
+                if showsBuildInfo {
+                    Text(verbatim: "Build: " + buildSource)
+                        .font(.caption.monospaced())
+                }
                 Text(copyright)
                     .font(.caption)
                     .foregroundStyle(.secondary)
@@ -97,7 +112,7 @@ struct AboutWindow: View {
                     Link("about.link.github",
                          destination: URL(string: "https://github.com/digitalfreedom-co-za/bucketeer")!)
                     Link("about.link.issues",
-                         destination: URL(string: "https://support.apps.digitalfreedom.co.za/")!)
+                         destination: AppEnvironment.supportPortalURL)
                 }
                 .font(.callout)
                 .foregroundStyle(Color.accentInk)

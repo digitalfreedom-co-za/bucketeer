@@ -213,7 +213,7 @@ private struct AppCommands: Commands {
             )
             Link(
                 "menu.help.issue",
-                destination: URL(string: "https://support.apps.digitalfreedom.co.za/")!
+                destination: AppEnvironment.supportPortalURL
             )
             Link(
                 "menu.help.website",

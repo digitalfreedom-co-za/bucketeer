@@ -22,6 +22,7 @@ enum SettingsTab: Hashable {
 struct SettingsView: View {
     @State private var restoreError: String?
     @Environment(AppContainer.self) private var container
+    @State private var showingSupport = false
     @State private var showingPaywall: Bool = false
     @State private var selectedTab: SettingsTab = .general
 
@@ -67,6 +68,15 @@ struct SettingsView: View {
                 .tag(SettingsTab.pro)
         }
         .frame(minWidth: 520, minHeight: 360)
+        .sheet(isPresented: $showingSupport) {
+            VStack {
+                SupportView()
+                Button("action.close") { showingSupport = false }
+                    .keyboardShortcut(.cancelAction)
+                    .padding(.bottom)
+            }
+            .frame(width: 720, height: 600)
+        }
         .sheet(isPresented: $showingPaywall) {
             PaywallSheet(feature: nil)
                 .environment(container)
@@ -175,6 +185,7 @@ struct SettingsView: View {
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
+            Button("settings.support") { showingSupport = true }
         }
         .formStyle(.grouped)
         .padding()

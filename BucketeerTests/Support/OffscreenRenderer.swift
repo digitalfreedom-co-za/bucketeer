@@ -11,16 +11,13 @@ import Vision
 import XCTest
 
 /// Renders a SwiftUI view into an off-screen window that is never
-/// ordered front (no focus, nothing on screen), writes a PNG for a
-/// visual check and returns the text recognised in the rendered pixels
+/// ordered front (no focus, nothing on screen) and returns the PNG
+/// and the text recognised in the rendered pixels
 /// (Vision OCR), so tests can assert that key content was drawn.
 /// Accessibility is not used: SwiftUI builds no accessibility tree for
 /// a window that is never shown.
 @MainActor
 enum OffscreenRenderer {
-    static let outputDirectory = URL(fileURLWithPath: NSHomeDirectory())
-        .appending(path: "tmp-karolina/bucketeer/viewrender", directoryHint: .isDirectory)
-
     struct Result {
         let texts: [String]
         let png: Data
@@ -114,8 +111,11 @@ enum OffscreenRenderer {
             try await Task.sleep(for: .milliseconds(250))
             capture = try snapshot(host, size: size)
         }
-        try FileManager.default.createDirectory(at: outputDirectory, withIntermediateDirectories: true)
-        try capture.png.write(to: outputDirectory.appending(path: "\(name).png"))
+        if !expected.allSatisfy(capture.contains) {
+            let attachment = XCTAttachment(data: capture.png, uniformTypeIdentifier: "public.png")
+            attachment.name = name
+            XCTContext.runActivity(named: name) { $0.add(attachment) }
+        }
         window.contentView = nil
         window.close()
         return capture

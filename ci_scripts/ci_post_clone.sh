@@ -5,10 +5,6 @@
 # convention. Use it for any pre-build prep that the project itself
 # can't express (Swift Package resolution, environment dumps, etc.).
 #
-# We deliberately keep this minimal: Xcode Cloud already resolves
-# Swift Package dependencies before the build step, so the only thing
-# we add is a versions dump that lands in the build log for triage.
-
 set -euo pipefail
 
 echo "Bucketeer CI — post-clone setup"
@@ -19,3 +15,7 @@ echo "Swift              : $(swift --version | head -1)"
 echo "Branch (CI_BRANCH) : ${CI_BRANCH:-(unset)}"
 echo "Workflow           : ${CI_WORKFLOW:-(unset)}"
 echo "Product            : ${CI_PRODUCT:-(unset)}"
+
+plist="$(cd "$(dirname "$0")/.." && pwd)/Bucketeer/Info.plist"
+/usr/bin/plutil -replace BuildBranch -string "${CI_BRANCH:-}" "$plist"
+/usr/bin/plutil -replace BuildCommit -string "$(printf '%s' "${CI_COMMIT:-}" | cut -c1-7)" "$plist"
