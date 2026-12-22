@@ -15,7 +15,11 @@ import FileProvider
 protocol FileProviderDomainRegistry {
     func identifiers() async throws -> [NSFileProviderDomainIdentifier]
     func add(identifier: NSFileProviderDomainIdentifier, displayName: String) async throws
-    func remove(identifier: NSFileProviderDomainIdentifier) async throws
+    /// Returns the folder the system moved preserved files to, if any.
+    func remove(
+        identifier: NSFileProviderDomainIdentifier,
+        mode: NSFileProviderManager.DomainRemovalMode
+    ) async throws -> URL?
     /// Asks the extension to report server-side changes of the domain.
     func signalWorkingSet(identifier: NSFileProviderDomainIdentifier) async throws
 }
@@ -30,9 +34,12 @@ struct SystemFileProviderDomainRegistry: FileProviderDomainRegistry {
         try await Self.addDomain(identifier: identifier, displayName: displayName)
     }
 
-    /// No-op when no domain matches.
-    func remove(identifier: NSFileProviderDomainIdentifier) async throws {
-        try await Self.removeDomain(identifier: identifier)
+    /// No-op returning nil when no domain matches.
+    func remove(
+        identifier: NSFileProviderDomainIdentifier,
+        mode: NSFileProviderManager.DomainRemovalMode
+    ) async throws -> URL? {
+        try await Self.removeDomain(identifier: identifier, mode: mode)
     }
 
     /// No-op when no domain matches.
@@ -56,11 +63,13 @@ struct SystemFileProviderDomainRegistry: FileProviderDomainRegistry {
         )
     }
 
-    nonisolated private static func removeDomain(identifier: NSFileProviderDomainIdentifier) async throws {
+    nonisolated private static func removeDomain(
+        identifier: NSFileProviderDomainIdentifier,
+        mode: NSFileProviderManager.DomainRemovalMode
+    ) async throws -> URL? {
         let domains = try await NSFileProviderManager.domains()
-        if let domain = domains.first(where: { $0.identifier == identifier }) {
-            try await NSFileProviderManager.remove(domain)
-        }
+        guard let domain = domains.first(where: { $0.identifier == identifier }) else { return nil }
+        return try await NSFileProviderManager.remove(domain, mode: mode)
     }
 
     nonisolated private static func signalWorkingSet(identifier: NSFileProviderDomainIdentifier) async throws {

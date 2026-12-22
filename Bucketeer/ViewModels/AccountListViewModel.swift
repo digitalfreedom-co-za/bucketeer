@@ -203,7 +203,15 @@ final class AccountListViewModel {
     /// account delete — orphan credentials are harmless without an
     /// account record referencing them and are cleaned up on next save.
     @discardableResult
-    func delete(account: S3Account) async -> BucketeerError? {
+    func delete(account: S3Account, mounts: MountController) async -> BucketeerError? {
+        let failure = await mounts.whileAccountUnmounted(account.id) {
+            await removeAccount(account)
+        }
+        if let failure { error = failure }
+        return failure
+    }
+
+    private func removeAccount(_ account: S3Account) async -> BucketeerError? {
         // Cancel any in-flight transfers for this account so workers
         // don't try to use the AWSClient we're about to shut down.
         await transferManager.cancelAll(for: account.id)

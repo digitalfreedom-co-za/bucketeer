@@ -74,9 +74,16 @@ struct SidebarView: View {
             }
 
             Section {
-                Text("sidebar.empty.mounted")
-                    .font(.caption)
-                    .foregroundStyle(.tertiary)
+                let names = container.mountController.mountedBuckets(accounts: container.accountListViewModel.accounts)
+                if names.isEmpty {
+                    Text("sidebar.empty.mounted")
+                        .font(.caption)
+                        .foregroundStyle(.tertiary)
+                } else {
+                    ForEach(names.indices, id: \.self) { index in
+                        Label(names[index], systemImage: "externaldrive")
+                    }
+                }
             } header: {
                 Text("sidebar.section.mounted")
             }
@@ -182,7 +189,10 @@ struct SidebarView: View {
         ) { account in
             Button("action.delete", role: .destructive) {
                 Task {
-                    _ = await viewModel.delete(account: account)
+                    guard await viewModel.delete(account: account, mounts: container.mountController) == nil else { return }
+                    if container.browserViewModel.account?.id == account.id {
+                        container.browserViewModel.clear()
+                    }
                     await container.encryptionKeysViewModel.reload()
                 }
                 pendingDeletion = nil

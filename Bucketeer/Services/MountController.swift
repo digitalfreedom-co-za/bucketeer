@@ -29,7 +29,10 @@ final class MountController {
     /// Refreshed from `NSFileProviderManager` on demand.
     var mountedDomains: [NSFileProviderDomainIdentifier] = []
     var lastError: BucketeerError?
+    /// A second unmount must not hide an earlier recovery folder.
+    private(set) var preservedFiles: [URL] = []
 
+    private var accountsBeingDeleted: Set<UUID> = []
     private let encryptionKeyStore: any EncryptionKeyStoring
     private let registry: any FileProviderDomainRegistry
     /// Buckets with a mount or an encryption change in flight. Both
@@ -98,10 +101,18 @@ final class MountController {
     }
 
     /// Remove a previously-mounted bucket. No-op when no domain matches.
+    ///
     func unmount(account: S3Account, bucket: String) async {
         let identifier = Self.domainIdentifier(accountID: account.id, bucket: bucket)
+        guard reserve(identifier) else {
+            lastError = Self.busyError
+            return
+        }
+        defer { bucketsInFlight.remove(identifier) }
         do {
-            try await registry.remove(identifier: identifier)
+            if let url = try await registry.remove(identifier: identifier, mode: .preserveDirtyUserData) {
+                preservedFiles.append(url)
+            }
             await refresh()
         } catch {
             lastError = mapMountError(error)
@@ -137,8 +148,44 @@ final class MountController {
         try await operation()
     }
 
+    /// Keep a mount from starting between the domain lookup and credential removal.
+    func whileAccountUnmounted(
+        _ accountID: UUID,
+        perform: () async -> BucketeerError?
+    ) async -> BucketeerError? {
+        let prefix = accountID.uuidString + "::"
+        guard !bucketsInFlight.contains(where: { $0.rawValue.hasPrefix(prefix) }),
+              accountsBeingDeleted.insert(accountID).inserted else { return Self.busyError }
+        defer { accountsBeingDeleted.remove(accountID) }
+        do {
+            mountedDomains = try await registry.identifiers()
+        } catch {
+            return .unknown(message: String(localized: "mount.error.refreshFailed"))
+        }
+        guard !mountedDomains.contains(where: { $0.rawValue.hasPrefix(prefix) }) else {
+            return .unknown(message: String(localized: "account.delete.mounted"))
+        }
+        return await perform()
+    }
+
+    func dismissRecoveryFolder(_ url: URL) {
+        if preservedFiles.first == url { preservedFiles.removeFirst() }
+    }
+
+    func mountedBuckets(accounts: [S3Account]) -> [String] {
+        mountedDomains.compactMap { id in
+            guard let separator = id.rawValue.range(of: "::") else { return nil }
+            let owner = String(id.rawValue[..<separator.lowerBound])
+            let name = accounts.first { $0.id.uuidString == owner }?.name ?? owner
+            return "\(name) · \(id.rawValue[separator.upperBound...])"
+        }.sorted()
+    }
+
     private func reserve(_ identifier: NSFileProviderDomainIdentifier) -> Bool {
-        bucketsInFlight.insert(identifier).inserted
+        guard !accountsBeingDeleted.contains(where: { identifier.rawValue.hasPrefix($0.uuidString + "::") }) else {
+            return false
+        }
+        return bucketsInFlight.insert(identifier).inserted
     }
 
     private static var busyError: BucketeerError {

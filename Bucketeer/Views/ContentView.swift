@@ -5,6 +5,7 @@
 //  Created by Marcel R. G. Berger on 22.05.26.
 //
 
+import AppKit
 import SwiftUI
 import BucketeerCore
 
@@ -14,8 +15,9 @@ struct ContentView: View {
     @State private var paywallFeature: EntitlementManager.ProFeature?
     @State private var showingPaywall: Bool = false
 
-    var body: some View {
-        NavigationSplitView {
+    private var browserWindow: some View {
+        let recoveryFolder = container.mountController.preservedFiles.first
+        return NavigationSplitView {
             SidebarView(
                 viewModel: container.accountListViewModel,
                 selection: $sidebarSelection
@@ -42,6 +44,22 @@ struct ContentView: View {
         #if DEBUG
         .modifier(ScreenshotDemoMainWindow(sidebarSelection: $sidebarSelection, showingPaywall: $showingPaywall))
         #endif
+        .alert("mount.unmount.saved", isPresented: Binding(
+            get: { recoveryFolder != nil },
+            set: { if !$0, let recoveryFolder { container.mountController.dismissRecoveryFolder(recoveryFolder) } }
+        ), presenting: recoveryFolder) { url in
+            Button("mount.unmount.reveal") {
+                NSWorkspace.shared.activateFileViewerSelecting([url])
+            }
+            .keyboardShortcut(.defaultAction)
+            Button("action.ok", role: .cancel) {}
+        } message: { url in
+            Text(verbatim: url.path(percentEncoded: false))
+        }
+    }
+
+    var body: some View {
+        browserWindow
         .alert(
             "browser.action.errorTitle",
             isPresented: Binding(

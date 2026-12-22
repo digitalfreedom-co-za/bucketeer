@@ -16,6 +16,38 @@ import BucketeerCore
 final class MountControllerTests: XCTestCase {
     private let account = S3Account(name: "Demo", provider: .awsS3)
 
+    func testUnmountPreservesUnsyncedFilesAndReportsTheirLocation() async {
+        let registry = FakeDomainRegistry()
+        registry.registered = [MountController.domainIdentifier(accountID: account.id, bucket: "photos")]
+        let preserved = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        registry.preservedURL = preserved
+        let controller = MountController(encryptionKeyStore: FakeKeyStore(), registry: registry)
+
+        await controller.unmount(account: account, bucket: "photos")
+
+        XCTAssertEqual(registry.removalMode, .preserveDirtyUserData)
+        XCTAssertTrue(registry.registered.isEmpty)
+        XCTAssertEqual(controller.preservedFiles, [preserved])
+    }
+
+    func testDeletingAnAccountWithAMountedBucketKeepsItsCredentials() async throws {
+        let keychain = InMemoryKeychain()
+        let demo = try await DemoEnvironment.make(keychainStore: keychain)
+        let registry = FakeDomainRegistry()
+        registry.registered = [MountController.domainIdentifier(accountID: demo.aws.id, bucket: "photos")]
+        let mounts = MountController(encryptionKeyStore: FakeKeyStore(), registry: registry)
+        demo.container.accountListViewModel.spotlightIndexer = nil
+        let credentials = AccountCredentials(accessKey: "access", secretKey: "secret")
+        try await keychain.save(credentials, for: demo.aws.id)
+
+        let error = await demo.container.accountListViewModel.delete(account: demo.aws, mounts: mounts)
+
+        XCTAssertNotNil(error)
+        let remaining = try await keychain.load(for: demo.aws.id)
+        XCTAssertEqual(remaining, credentials)
+        XCTAssertTrue(demo.container.accountListViewModel.accounts.contains { $0.id == demo.aws.id })
+    }
+
     func testEncryptedBucketIsNotMounted() async {
         let keyStore = FakeKeyStore(keys: [BucketEncryptionKey(label: "Key", accountID: account.id, bucket: "photos")])
         let registry = FakeDomainRegistry()
@@ -119,6 +151,8 @@ final class MountControllerTests: XCTestCase {
 @MainActor
 private final class FakeDomainRegistry: FileProviderDomainRegistry {
     var registered: [NSFileProviderDomainIdentifier] = []
+    var removalMode: NSFileProviderManager.DomainRemovalMode?
+    var preservedURL: URL?
     var lookupFails = false
     var holdsAdd = false
     private(set) var addStarted = false
@@ -135,8 +169,13 @@ private final class FakeDomainRegistry: FileProviderDomainRegistry {
         registered.append(identifier)
     }
 
-    func remove(identifier: NSFileProviderDomainIdentifier) async throws {
+    func remove(
+        identifier: NSFileProviderDomainIdentifier,
+        mode: NSFileProviderManager.DomainRemovalMode
+    ) async throws -> URL? {
+        removalMode = mode
         registered.removeAll { $0 == identifier }
+        return preservedURL
     }
 
     func signalWorkingSet(identifier: NSFileProviderDomainIdentifier) async throws {}

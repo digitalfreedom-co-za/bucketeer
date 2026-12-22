@@ -237,6 +237,7 @@ final class FileProviderExtension: NSObject, @unchecked Sendable, NSFileProvider
             }
             do {
                 try container.refuseIfReadOnly()
+                try container.refuseIfEncrypted(domain.identifier.rawValue)
                 try await FileProviderItemResolver.deleteItem(
                     identifier: identifier,
                     baseVersion: versionBox.value,

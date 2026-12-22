@@ -11,8 +11,24 @@ import BucketeerCore
 struct BucketListView: View {
     @Bindable var viewModel: BrowserViewModel
     @Environment(AppContainer.self) private var container
+    @State private var bucketToUnmount: (account: S3Account, bucket: String)?
 
     var body: some View {
+        content
+            .alert("mount.action.unmount", isPresented: Binding(
+                get: { bucketToUnmount != nil },
+                set: { if !$0 { bucketToUnmount = nil } }
+            ), presenting: bucketToUnmount) { target in
+                Button("action.cancel", role: .cancel) {}
+                Button("mount.action.unmount") {
+                    Task { await container.mountController.unmount(account: target.account, bucket: target.bucket) }
+                }
+            } message: { target in
+                Text(verbatim: "\(target.account.name) · \(target.bucket)\n\n") + Text("mount.unmount.warning")
+            }
+    }
+
+    private var content: some View {
         Group {
             if viewModel.isLoading && viewModel.buckets.isEmpty {
                 ProgressView()
@@ -122,7 +138,7 @@ struct BucketListView: View {
         if let account = viewModel.account {
             if container.mountController.isMounted(account: account, bucket: bucket.name) {
                 Button("mount.action.unmount", systemImage: "eject") {
-                    Task { await container.mountController.unmount(account: account, bucket: bucket.name) }
+                    bucketToUnmount = (account, bucket.name)
                 }
             } else if isEncrypted(bucket) {
                 Button("mount.action.mount.encrypted", systemImage: "lock.shield") {}

@@ -111,6 +111,6 @@ private struct SingleAccountStore: AccountStoring {
 private struct NoMountedDomains: FileProviderDomainRegistry {
     func identifiers() -> [NSFileProviderDomainIdentifier] { [] }
     func add(identifier: NSFileProviderDomainIdentifier, displayName: String) {}
-    func remove(identifier: NSFileProviderDomainIdentifier) {}
+    func remove(identifier: NSFileProviderDomainIdentifier, mode: NSFileProviderManager.DomainRemovalMode) -> URL? { nil }
     func signalWorkingSet(identifier: NSFileProviderDomainIdentifier) {}
 }

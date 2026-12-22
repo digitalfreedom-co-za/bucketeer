@@ -10,9 +10,7 @@ import AppKit
 import BucketeerCore
 
 /// SwiftUI content for the system menubar item. Shows live transfer
-/// state plus shortcuts that mirror the app menu. Mount and Sync rows
-/// land in Phases 9 and 10; for now they're placeholders so the layout
-/// is stable.
+/// state, mounted buckets, sync jobs and shortcuts.
 struct MenuBarContent: View {
     @Environment(AppContainer.self) private var container
     @Environment(\.openWindow) private var openWindow
@@ -104,23 +102,37 @@ struct MenuBarContent: View {
         }
     }
 
-    // MARK: - Mount + Sync placeholders
+    // MARK: - Mounts and sync jobs
 
     private var mountedSection: some View {
         VStack(alignment: .leading, spacing: 4) {
             sectionLabel("menubar.section.mounted")
-            Text("menubar.mounted.empty")
-                .font(.caption)
-                .foregroundStyle(.tertiary)
+            let names = container.mountController.mountedBuckets(accounts: container.accountListViewModel.accounts)
+            if names.isEmpty {
+                Text("menubar.mounted.empty")
+                    .font(.caption)
+                    .foregroundStyle(.tertiary)
+            } else {
+                ForEach(names.prefix(5).indices, id: \.self) { index in
+                    Text(verbatim: names[index]).font(.caption).lineLimit(1)
+                }
+            }
         }
     }
 
     private var syncSection: some View {
         VStack(alignment: .leading, spacing: 4) {
             sectionLabel("menubar.section.sync")
-            Text("menubar.sync.empty")
-                .font(.caption)
-                .foregroundStyle(.tertiary)
+            let names = container.syncJobListViewModel.jobs.map(\.name)
+            if names.isEmpty {
+                Text("menubar.sync.empty")
+                    .font(.caption)
+                    .foregroundStyle(.tertiary)
+            } else {
+                ForEach(names.prefix(5).indices, id: \.self) { index in
+                    Text(verbatim: names[index]).font(.caption).lineLimit(1)
+                }
+            }
         }
     }
 
