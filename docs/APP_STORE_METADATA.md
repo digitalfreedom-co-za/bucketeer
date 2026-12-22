@@ -428,7 +428,8 @@ is in `docs/RELEASE_v1.0.md` section 2.
 | Product ID | `za.co.digitalfreedom.bucketeer.pro.lifetime` |
 | Type | Non-Consumable |
 | Cleared for sale | Yes |
-| German base price | €14.99 (verified 22 December 2026) |
+| German base price | €24.99 (verified 22 December 2026) |
+| Regional pricing | Apple automatically calculates prices for all other storefronts. The [availability matrix](AVAILABILITY.md) determines where the purchase is offered. |
 | Family Sharing | Enabled |
 
 | Field | Value |

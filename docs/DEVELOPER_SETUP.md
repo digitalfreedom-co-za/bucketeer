@@ -199,10 +199,10 @@ scheme's Debug Run action references (Edit Scheme → Run → Options →
 StoreKit Configuration). Reset the local entitlement via Xcode → Debug →
 StoreKit → Manage Transactions during runs.
 
-The file mirrors App Store Connect: `internalID`s are the ASC IAP ids,
-names and descriptions are the en-US / de-DE texts, the price is €14.99
-on the German storefront. Two rules keep it working and out of the
-release:
+The file uses the App Store Connect product IDs and mirrors the German
+Lifetime price of €24.99. StoreKit supplies the local price on the
+paywall and in the trial terms. Apple calculates prices for the other
+storefronts automatically. Leave the trial price at zero.
 
 - Localization locales must be full identifiers (`en_US`, `de_DE`).
   With bare `en` / `de` the local StoreKit server returns zero

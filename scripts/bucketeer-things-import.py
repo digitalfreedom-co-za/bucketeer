@@ -158,7 +158,7 @@ items = [
             "Create Non-Consumable:\n"
             "  Reference name: Bucketeer Pro Lifetime\n"
             "  Product ID: za.co.digitalfreedom.bucketeer.pro.lifetime\n"
-            "  Price tier: Tier 15 (~€14.99)\n"
+            "  Base price in Germany: €24.99\n"
             "  Family Sharing: Enabled\n"
             "  Cleared for sale: Yes\n\n"
             "Localized display name + description per locale (en/de drafts "
@@ -168,7 +168,7 @@ items = [
         checklist=[
             "Reference name",
             "Product ID exactly as specified",
-            "Price tier 15",
+            "Verify €24.99 in Germany and automatic regional prices",
             "Family Sharing enabled",
             "Localized name + description per locale",
             "Cleared for sale",

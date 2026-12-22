@@ -140,7 +140,7 @@ final class SheetRenderTests: XCTestCase {
         let demo = try await DemoEnvironment.make(entitlement: nil)
         let entitlement = demo.container.entitlementManager
         await entitlement.bootstrap()
-        XCTAssertEqual(entitlement.product?.displayPrice, "€14.99")
+        XCTAssertEqual(entitlement.product?.displayPrice, "€24.99")
         XCTAssertNotNil(entitlement.trialProduct)
         XCTAssertTrue(entitlement.isTrialAvailable)
         // Drawn like the key window it is in the app; the off-screen
@@ -148,7 +148,7 @@ final class SheetRenderTests: XCTestCase {
         try await renderAndAssert(PaywallSheet(feature: nil).environment(demo.container)
                                     .environment(\.controlActiveState, .key),
                                   name: "PaywallSheet_storeKit", size: CGSize(width: 480, height: 780),
-                                  shows: ["Pro Lifetime — €14.99", "14-day Trial", "Start trial",
+                                  shows: ["Pro Lifetime — €24.99", "14-day Trial", "Start trial",
                                           "Restore purchase", "Redeem Code"])
         session.clearTransactions()
     }

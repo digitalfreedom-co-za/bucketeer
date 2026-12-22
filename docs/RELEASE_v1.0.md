@@ -10,7 +10,7 @@ store updates are outstanding. Record the final go or no-go on
 |---|---|---|
 | macOS 1.0 | `PREPARE_FOR_SUBMISSION`, build 42 attached. The latest valid upload found was 105. | Build and select a signed candidate containing the local fixes (#19). |
 | App, trial and Lifetime | Same 170 storefronts on read-back | Repeat the [availability check](AVAILABILITY.md) before submission (#6, #22). |
-| Products | Both `READY_TO_SUBMIT`. Trial is free. Lifetime includes Family Sharing. | Verify products, trial and restore in the sandbox and include both products with version 1.0. |
+| Products | Both `READY_TO_SUBMIT`. Trial is free. Lifetime includes Family Sharing. The German base price is €24.99. All 174 automatic prices matched the Apple preview. | Verify products, trial and restore in the sandbox and include both products with version 1.0. |
 | Localizations | 21 in the app, 20 in the store, nine delivered desktop screenshots per store locale | Add Turkish, review descriptions and refresh screenshots against the candidate (#20, #22). |
 | App Review | Dedicated Civo bucket readable. The notes still promise automatic trial activation. | Correct the notes and verify review access through the app (#18). |
 | Links and legal copy | Store support URL set. Marketing and privacy still use company and repository URLs. | Verify the approved site, publisher details, review contacts and [target URLs](APP_STORE_METADATA.md#marketing-url) (#92–#97). |

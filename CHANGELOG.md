@@ -14,6 +14,9 @@ before that is internal phase work on the `development` branch.
 ## [Unreleased] — `development` branch
 
 ### Release candidate
+- Bucketeer Pro Lifetime is a one-time purchase with Family Sharing.
+  Germany sets the €24.99 base price. The paywall shows the local
+  App Store price. The optional 14-day trial stays free.
 - Account edits and connection tests check for missing credentials even
   when the saved Keychain item is unavailable (#89).
 - Unmounting requests preservation of unsent Finder changes. Bucketeer

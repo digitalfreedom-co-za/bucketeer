@@ -1193,7 +1193,7 @@ flowchart LR
     end
 
     subgraph AppStoreConnect["App Store Connect"]
-        IAP["Non-Consumable IAP<br/>za.co.digitalfreedom.bucketeer.pro.lifetime<br/>€14.99 · Family Sharing"]
+        IAP["Non-Consumable IAP<br/>za.co.digitalfreedom.bucketeer.pro.lifetime<br/>€24.99 in Germany · Family Sharing"]
         TrialIAP["Non-Consumable IAP<br/>za.co.digitalfreedom.bucketeer.pro.trial<br/>Free · no Family Sharing"]
     end
 
