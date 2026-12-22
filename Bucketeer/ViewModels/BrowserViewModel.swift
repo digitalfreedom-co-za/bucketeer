@@ -175,9 +175,10 @@ final class BrowserViewModel {
     /// folder with everything in it. After completion the current
     /// listing is refreshed and any selection that referenced removed
     /// keys is cleared. The caller is responsible for confirming with
-    /// the user first.
-    func delete(keys: [String]) async {
-        guard let account, let bucket, !keys.isEmpty else { return }
+    /// the user first. `account` and `bucket` are the location captured
+    /// when the confirmation started, never the live one.
+    func delete(keys: [String], account: S3Account, bucket: String) async {
+        guard !keys.isEmpty else { return }
         isPerformingAction = true
         defer { isPerformingAction = false }
         do {
@@ -202,30 +203,33 @@ final class BrowserViewModel {
             for folder in folders {
                 try await FolderOperations.delete(folder, browser: s3Browser, account: account, bucket: bucket)
             }
-            selection.subtract(keys)
             actionError = nil
             for key in keys {
-                await record(.delete, status: .success, key: key)
+                await record(.delete, status: .success, account: account, bucket: bucket, key: key)
             }
-            await loadObjectsResetting()
+            await refreshIfStillShowing(account: account, bucket: bucket) {
+                selection.subtract(keys)
+            }
         } catch let error as BucketeerError {
             actionError = error
             for key in keys {
-                await record(.delete, status: .failure, key: key, errorMessage: error.errorDescription)
+                await record(.delete, status: .failure, account: account, bucket: bucket, key: key,
+                             errorMessage: error.errorDescription)
             }
         } catch {
             actionError = .unknown(message: error.localizedDescription)
             for key in keys {
-                await record(.delete, status: .failure, key: key, errorMessage: error.localizedDescription)
+                await record(.delete, status: .failure, account: account, bucket: bucket, key: key,
+                             errorMessage: error.localizedDescription)
             }
         }
     }
 
     /// Rename = server-side copy + delete. Only safe for single keys
     /// (multi-rename has no S3 primitive). 5 GB cap on copy applies
-    /// (see S3Service.copy).
-    func rename(key: String, to newName: String) async {
-        guard let account, let bucket else { return }
+    /// (see S3Service.copy). `account` and `bucket` are captured when the
+    /// rename sheet opened.
+    func rename(key: String, to newName: String, account: S3Account, bucket: String) async {
         let trimmed = newName.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty, !trimmed.contains("/") else {
             actionError = .unknown(
@@ -260,15 +264,18 @@ final class BrowserViewModel {
             let source = try await s3Browser.head(account: account, bucket: bucket, key: key)
             let removed = try await ObjectMove.move(key, etag: source.etag, to: newKey,
                                                     browser: s3Browser, account: account, bucket: bucket)
-            selection.remove(key)
             actionError = removed ? nil : .unknown(message: String(localized: "sync.error.sourceChangedDuringMove"))
             await record(
                 .copy,
                 status: removed ? .success : .failure,
+                account: account,
+                bucket: bucket,
                 key: newKey,
                 message: "Renamed from \(key)"
             )
-            await loadObjectsResetting()
+            await refreshIfStillShowing(account: account, bucket: bucket) {
+                selection.remove(key)
+            }
         } catch BucketeerError.preconditionFailed {
             // Either the name is taken or the source changed while it was read.
             let nameIsTaken = (try? await objectExists(account: account, bucket: bucket, key: newKey)) ?? true
@@ -278,10 +285,12 @@ final class BrowserViewModel {
                 : String(localized: "sync.error.sourceChangedDuringMove"))
         } catch let error as BucketeerError {
             actionError = error
-            await record(.copy, status: .failure, key: key, errorMessage: error.errorDescription)
+            await record(.copy, status: .failure, account: account, bucket: bucket, key: key,
+                         errorMessage: error.errorDescription)
         } catch {
             actionError = .unknown(message: error.localizedDescription)
-            await record(.copy, status: .failure, key: key, errorMessage: error.localizedDescription)
+            await record(.copy, status: .failure, account: account, bucket: bucket, key: key,
+                         errorMessage: error.localizedDescription)
         }
     }
 
@@ -296,10 +305,12 @@ final class BrowserViewModel {
             let kept = try await FolderOperations.move(
                 contents, to: newPrefix, browser: s3Browser, account: account, bucket: bucket
             )
-            selection.remove(prefix)
             actionError = kept.isEmpty ? nil : .unknown(message: String(localized: "sync.error.sourceChangedDuringMove"))
-            await record(.copy, status: kept.isEmpty ? .success : .failure, key: newPrefix, message: "Renamed from \(prefix)")
-            await loadObjectsResetting()
+            await record(.copy, status: kept.isEmpty ? .success : .failure, account: account, bucket: bucket,
+                         key: newPrefix, message: "Renamed from \(prefix)")
+            await refreshIfStillShowing(account: account, bucket: bucket) {
+                selection.remove(prefix)
+            }
         } catch BucketeerError.preconditionFailed {
             actionError = .unknown(message: String(
                 localized: "browser.action.rename.exists",
@@ -307,10 +318,12 @@ final class BrowserViewModel {
             ))
         } catch let error as BucketeerError {
             actionError = error
-            await record(.copy, status: .failure, key: prefix, errorMessage: error.errorDescription)
+            await record(.copy, status: .failure, account: account, bucket: bucket, key: prefix,
+                         errorMessage: error.errorDescription)
         } catch {
             actionError = .unknown(message: error.localizedDescription)
-            await record(.copy, status: .failure, key: prefix, errorMessage: error.localizedDescription)
+            await record(.copy, status: .failure, account: account, bucket: bucket, key: prefix,
+                         errorMessage: error.localizedDescription)
         }
     }
 
@@ -323,9 +336,9 @@ final class BrowserViewModel {
         }
     }
 
-    /// Creates a zero-byte folder marker at the current prefix.
-    func createFolder(named name: String) async {
-        guard let account, let bucket else { return }
+    /// Creates a zero-byte folder marker at `prefix`, the location
+    /// captured when the New Folder sheet opened.
+    func createFolder(named name: String, account: S3Account, bucket: String, prefix: String) async {
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty, !trimmed.contains("/") else {
             actionError = .unknown(
@@ -346,15 +359,33 @@ final class BrowserViewModel {
                 prefix: folderPrefix
             )
             actionError = nil
-            await record(.createFolder, status: .success, key: folderPrefix)
-            await loadObjectsResetting()
+            await record(.createFolder, status: .success, account: account, bucket: bucket, key: folderPrefix)
+            await refreshIfStillShowing(account: account, bucket: bucket)
         } catch let error as BucketeerError {
             actionError = error
-            await record(.createFolder, status: .failure, key: folderPrefix, errorMessage: error.errorDescription)
+            await record(.createFolder, status: .failure, account: account, bucket: bucket, key: folderPrefix,
+                         errorMessage: error.errorDescription)
         } catch {
             actionError = .unknown(message: error.localizedDescription)
-            await record(.createFolder, status: .failure, key: folderPrefix, errorMessage: error.localizedDescription)
+            await record(.createFolder, status: .failure, account: account, bucket: bucket, key: folderPrefix,
+                         errorMessage: error.localizedDescription)
         }
+    }
+
+    /// Applies `updateSelection` and reloads the listing only while the
+    /// browser still shows the action's bucket. After a deep link moved
+    /// elsewhere, the current selection and listing belong to another
+    /// bucket and must stay untouched.
+    private func refreshIfStillShowing(
+        account: S3Account,
+        bucket: String,
+        updateSelection: () -> Void = {}
+    ) async {
+        guard self.account?.id == account.id, self.bucket == bucket else {
+            return
+        }
+        updateSelection()
+        await loadObjectsResetting()
     }
 
     // MARK: - Audit log
@@ -362,11 +393,13 @@ final class BrowserViewModel {
     private func record(
         _ kind: ActivityKind,
         status: ActivityStatus,
+        account: S3Account,
+        bucket: String,
         key: String? = nil,
         message: String? = nil,
         errorMessage: String? = nil
     ) async {
-        guard let activityLog, let account, let bucket else { return }
+        guard let activityLog else { return }
         let entry = ActivityEntry(
             kind: kind,
             status: status,

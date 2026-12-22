@@ -12,9 +12,20 @@ struct ObjectListView: View {
     @Bindable var viewModel: BrowserViewModel
     @Environment(AppContainer.self) private var container
 
-    @State private var showingNewFolderSheet: Bool = false
-    @State private var renamingObject: S3Object?
-    @State private var pendingDeletion: [S3Object] = []
+    /// Pending delete, rename and new-folder payloads carry the account,
+    /// bucket and prefix shown when the dialog opened. A deep link that
+    /// switches location meanwhile must not redirect the action.
+    private struct PendingAction<Payload>: Identifiable {
+        let id = UUID()
+        let account: S3Account
+        let bucket: String
+        let prefix: String
+        let payload: Payload
+    }
+
+    @State private var pendingNewFolder: PendingAction<Void>?
+    @State private var pendingRename: PendingAction<S3Object>?
+    @State private var pendingDeletion: PendingAction<[S3Object]>?
     /// Sheet payloads capture account + bucket AT PRESENTATION TIME —
     /// reading `viewModel.account` live inside the sheet closure
     /// renders a blank, undismissable sheet when a deep link or
@@ -89,7 +100,7 @@ struct ObjectListView: View {
             }
             ToolbarItem(placement: .primaryAction) {
                 Button {
-                    showingNewFolderSheet = true
+                    pendingNewFolder = pendingAction(())
                 } label: {
                     Label("browser.action.newFolder", systemImage: "folder.badge.plus")
                 }
@@ -117,7 +128,7 @@ struct ObjectListView: View {
             ToolbarItem(placement: .primaryAction) {
                 Button(role: .destructive) {
                     let keys = viewModel.selection
-                    pendingDeletion = viewModel.objects.filter { keys.contains($0.key) }
+                    requestDeletion(viewModel.objects.filter { keys.contains($0.key) })
                 } label: {
                     Label("action.delete", systemImage: "trash")
                 }
@@ -135,14 +146,18 @@ struct ObjectListView: View {
         .contextMenu(forSelectionType: String.self) { selection in
             objectContextMenu(for: selection)
         }
-        .sheet(isPresented: $showingNewFolderSheet) {
+        .sheet(item: $pendingNewFolder) { target in
             NewFolderSheet { name in
-                await viewModel.createFolder(named: name)
+                await viewModel.createFolder(
+                    named: name, account: target.account, bucket: target.bucket, prefix: target.prefix
+                )
             }
         }
-        .sheet(item: $renamingObject) { object in
-            RenameSheet(original: object.displayName) { newName in
-                await viewModel.rename(key: object.key, to: newName)
+        .sheet(item: $pendingRename) { target in
+            RenameSheet(original: target.payload.displayName) { newName in
+                await viewModel.rename(
+                    key: target.payload.key, to: newName, account: target.account, bucket: target.bucket
+                )
             }
         }
         .sheet(item: $shareTarget) { target in
@@ -215,21 +230,22 @@ struct ObjectListView: View {
         .confirmationDialog(
             confirmationTitle(),
             isPresented: Binding(
-                get: { !pendingDeletion.isEmpty },
-                set: { if !$0 { pendingDeletion = [] } }
+                get: { pendingDeletion != nil },
+                set: { if !$0 { pendingDeletion = nil } }
             ),
             titleVisibility: .visible,
-            presenting: pendingDeletion.isEmpty ? nil : pendingDeletion
-        ) { items in
+            presenting: pendingDeletion
+        ) { target in
             Button("action.delete", role: .destructive) {
-                let keys = items.map(\.key)
-                pendingDeletion = []
-                Task { await viewModel.delete(keys: keys) }
+                let keys = target.payload.map(\.key)
+                pendingDeletion = nil
+                Task { await viewModel.delete(keys: keys, account: target.account, bucket: target.bucket) }
             }
             Button("action.cancel", role: .cancel) {
-                pendingDeletion = []
+                pendingDeletion = nil
             }
-        } message: { items in
+        } message: { target in
+            let items = target.payload
             if items.count == 1, items[0].isFolder {
                 Text("browser.action.delete.confirm.folder \(items[0].displayName)")
             } else if items.count == 1 {
@@ -449,11 +465,11 @@ struct ObjectListView: View {
                 }
             }
             Button("action.rename", systemImage: "pencil") {
-                renamingObject = object
+                pendingRename = pendingAction(object)
             }
             Divider()
             Button("action.delete", systemImage: "trash", role: .destructive) {
-                pendingDeletion = [object]
+                requestDeletion([object])
             }
             // Phase 13.14 — cross-account copy / move.
             Button("crossCopy.menu.start", systemImage: "arrow.right.arrow.left.square") {
@@ -462,7 +478,7 @@ struct ObjectListView: View {
             .disabled(!hasMultipleAccounts)
         } else if !resolved.isEmpty {
             Button("action.delete.multi \(resolved.count)", systemImage: "trash", role: .destructive) {
-                pendingDeletion = resolved
+                requestDeletion(resolved)
             }
             Button("crossCopy.menu.start.multi \(resolved.count)", systemImage: "arrow.right.arrow.left.square") {
                 startCrossCopy(keys: resolved.map(\.key))
@@ -549,6 +565,7 @@ struct ObjectListView: View {
 
     private func uploadFiles() async {
         guard let account = viewModel.account, let bucket = viewModel.bucket else { return }
+        let prefix = viewModel.prefix
         let urls = await FilePickers.pickFiles(
             title: String(localized: "upload.picker.title",
                           defaultValue: "Choose files to upload"),
@@ -558,7 +575,7 @@ struct ObjectListView: View {
         await container.transferQueueViewModel.enqueueUploads(
             account: account,
             bucket: bucket,
-            prefix: viewModel.prefix,
+            prefix: prefix,
             fileURLs: urls
         )
     }
@@ -602,8 +619,19 @@ struct ObjectListView: View {
         }
     }
 
+    /// Captures the location shown right now; nil when no bucket is open.
+    private func pendingAction<Payload>(_ payload: Payload) -> PendingAction<Payload>? {
+        guard let account = viewModel.account, let bucket = viewModel.bucket else { return nil }
+        return PendingAction(account: account, bucket: bucket, prefix: viewModel.prefix, payload: payload)
+    }
+
+    private func requestDeletion(_ objects: [S3Object]) {
+        guard !objects.isEmpty else { return }
+        pendingDeletion = pendingAction(objects)
+    }
+
     private func confirmationTitle() -> LocalizedStringKey {
-        pendingDeletion.count == 1
+        pendingDeletion?.payload.count == 1
             ? "browser.action.delete.title.single"
             : "browser.action.delete.title.multi"
     }
