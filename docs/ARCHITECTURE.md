@@ -685,16 +685,13 @@ sequenceDiagram
 
 ## 4. Entitlement state machine (Phase B)
 
-Two non-consumable products: `pro.lifetime` (paid) and `pro.trial`
-(price Free). `ProAccessResolver` (Core, pure) maps the verified
-transactions of both plus the current time to `lifetime`,
-`trial(endsAt)`, `trialEnded` or `trialAvailable`; `EntitlementManager`
-(host, `@MainActor @Observable`) feeds it from
-`Transaction.currentEntitlements` with an injectable clock. Nothing
-about the trial is stored locally: the trial runs 14 days from the
-trial transaction's `originalPurchaseDate`, so Restore Purchases brings
-it back and deleting app data cannot restart it. The trial compares
-Apple's purchase date with the Mac's clock.
+The two non-consumables are `pro.lifetime` (paid) and `pro.trial` (free).
+`EntitlementManager` combines verified purchases, current entitlements
+and recent transaction history. The pure `ProAccessResolver` maps those
+records and the current time to `lifetime`, `trial(endsAt)`, `trialEnded`
+or `trialAvailable`. The trial runs for 14 days from Apple's original
+purchase date. The app compares that date with the Mac's clock. Deleting
+app data cannot restart the trial.
 
 ```mermaid
 stateDiagram-v2
@@ -729,18 +726,22 @@ stateDiagram-v2
 
 ### 4.1 StoreKit purchase, restore and offer codes
 
-All three paths end in `EntitlementManager.refresh()`, which reads
-`Transaction.currentEntitlements` and then calls `onStateChange`;
-`AppContainer` uses that hook to switch off menu bar mode once Pro
-lapses and to write `FinderWriteAccess` to the App Group defaults: until
-when mounts accept changes (the trial end during a trial, so they lock
-on time even while the app is not running). Existing Finder mounts are
-not removed, because that would drop changes not uploaded yet; once
-that date has passed, the File Provider extension refuses creating,
-deleting, renaming, moving and writing contents, and reading keeps
-working. `Transaction.updates` is observed for the app's lifetime, so
-purchases completed outside the paywall (another device, Family
-Sharing, a redeemed code, Ask to Buy) unlock Pro without a restart.
+A successful purchase can precede its appearance in
+`Transaction.currentEntitlements`. The manager passes the verified result
+to `refresh(including:)` before finishing the transaction. It also reads
+`Transaction.latest(for:)` for both products. This lets a new session see
+a purchased Lifetime upgrade while StoreKit catches up. A revoked trial
+still counts as used. Within one refresh a revocation takes priority over
+any older copy with the same transaction ID. Family Sharing requires a
+current entitlement. The manager listens for `Transaction.updates` and
+checks again when the app becomes active.
+
+After each refresh, `AppContainer` updates `FinderWriteAccess` in the
+App Group and disables menu bar mode if Pro has lapsed. The File Provider
+can enforce the trial's end even when the app is closed. Existing mounts
+stay readable so users can recover pending edits. The extension refuses
+new changes after expiry.
+
 The trial length lives only in `ProAccessResolver`. The paywall shows
 the trial card only while `isTrialAvailable` is true and both products
 have loaded, because the card states the Pro Lifetime `displayPrice`
@@ -762,8 +763,8 @@ sequenceDiagram
     Ent->>SK: trialProduct.purchase()
     SK->>Apple: purchase sheet, price Free
     SK-->>Ent: success(.verified(transaction))
+    Ent->>Ent: refresh(including: verification) → .trial and expiry timer
     Ent->>SK: transaction.finish()
-    Ent->>Ent: refresh() → state .trial, expiry timer at endsAt
 
     User->>Pay: Buy
     Pay->>Ent: purchasePro()
@@ -771,8 +772,8 @@ sequenceDiagram
     SK->>Apple: purchase sheet
     alt verified
         SK-->>Ent: success(.verified(transaction))
+        Ent->>Ent: refresh(including: verification) → .pro
         Ent->>SK: transaction.finish()
-        Ent->>Ent: refresh() → state .pro
     else unverified
         SK-->>Ent: success(.unverified)
         Ent-->>Pay: EntitlementError.unknown
@@ -796,8 +797,12 @@ sequenceDiagram
     Pay->>Ent: refresh()
 
     SK-->>Ent: Transaction.updates (any source)
-    Ent->>SK: finish own product's transaction only
-    Ent->>Ent: refresh()
+    alt verified Bucketeer product
+        Ent->>Ent: refresh(including: update)
+        Ent->>SK: transaction.finish()
+    else other or unverified
+        Ent->>Ent: refresh()
+    end
 ```
 
 ---
@@ -1226,8 +1231,8 @@ flowchart LR
 | Signed macOS build | TestFlight | Shared entitlements, Finder domains, persisted credentials and StoreKit purchase and restore |
 
 The XCTest bundle runs without launching the app. A StoreKit session
-requires a runner with a registered bundle identifier. A skipped
-paywall render leaves purchase testing open. See [developer setup](DEVELOPER_SETUP.md)
+requires a runner with a registered bundle identifier. Run both the paywall
+render and the purchase and refund test in that host. See [developer setup](DEVELOPER_SETUP.md)
 and the [signed smoke tests](RELEASE_v1.0.md#testflight-smoke-test-plan).
 
 ---

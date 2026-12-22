@@ -170,12 +170,12 @@ final class EntitlementManager {
     }
 
     /// Re-derive `state` from the live StoreKit entitlements.
-    func refresh() async {
+    func refresh(including update: VerificationResult<Transaction>? = nil) async {
         trialExpiryTimer?.cancel()
         trialExpiryTimer = nil
         trialEndsAt = nil
         let reading = now()
-        switch ProAccessResolver.resolve(await currentTransactions(), now: reading) {
+        switch ProAccessResolver.resolve(await currentTransactions(including: update), now: reading) {
         case .lifetime:
             state = .pro
             isTrialAvailable = false
@@ -233,8 +233,8 @@ final class EntitlementManager {
             case .success(let verification):
                 switch verification {
                 case .verified(let transaction):
+                    await refresh(including: verification)
                     await transaction.finish()
-                    await refresh()
                 case .unverified(_, let verificationError):
                     // Surface it instead of swallowing it, so the
                     // paywall can show what happened.
@@ -290,37 +290,36 @@ final class EntitlementManager {
         }
     }
 
-    /// Verified transactions for our products. Unverified ones never
-    /// unlock anything.
-    ///
-    /// `currentEntitlements` leaves out refunded and revoked
-    /// transactions, so a revoked trial would look never claimed and
-    /// the trial card would come back. The trial's latest transaction
-    /// (`Transaction.latest(for:)`, which keeps refunded and revoked
-    /// ones; the trial is a single non-consumable) is read as well; the
-    /// resolver counts a revoked trial as used up and never grants
-    /// access from a revoked transaction.
-    private func currentTransactions() async -> [StoreTransactionRecord] {
-        var records: [StoreTransactionRecord] = []
-        var seen: Set<UInt64> = []
-        func add(_ result: VerificationResult<Transaction>) {
+    /// StoreKit can deliver a purchase before currentEntitlements catches up.
+    /// Use the verified update immediately, including revocations of the same ID.
+    private func currentTransactions(including update: VerificationResult<Transaction>?) async -> [StoreTransactionRecord] {
+        var records: [UInt64: StoreTransactionRecord] = [:]
+        func add(_ result: VerificationResult<Transaction>, current: Bool = false) {
             guard case .verified(let txn) = result,
                   Self.ownProductIDs.contains(txn.productID),
-                  seen.insert(txn.id).inserted
+                  records[txn.id]?.revocationDate == nil
             else { return }
-            records.append(StoreTransactionRecord(
+            // Only a current entitlement proves ongoing Family Sharing access.
+            guard current || txn.ownershipType == .purchased || txn.revocationDate != nil else { return }
+            records[txn.id] = StoreTransactionRecord(
                 productID: txn.productID,
                 originalPurchaseDate: txn.originalPurchaseDate,
                 revocationDate: txn.revocationDate
-            ))
+            )
         }
-        for await result in Transaction.currentEntitlements {
-            add(result)
+        if let update { add(update) }
+        // On relaunch the purchase can already be in the history.
+        if let lifetime = await Transaction.latest(for: ProductIDs.lifetime) {
+            add(lifetime)
         }
+        // A revoked trial is used up even though it drops out of currentEntitlements.
         if let latestTrial = await Transaction.latest(for: ProductIDs.trial) {
             add(latestTrial)
         }
-        return records
+        for await result in Transaction.currentEntitlements {
+            add(result, current: true)
+        }
+        return Array(records.values)
     }
 
     private func startTransactionObserver() {
@@ -332,9 +331,11 @@ final class EntitlementManager {
                 // consumable IAP before its value is credited.
                 if case .verified(let txn) = update,
                    Self.ownProductIDs.contains(txn.productID) {
+                    await self?.refresh(including: update)
                     await txn.finish()
+                } else {
+                    await self?.refresh()
                 }
-                await self?.refresh()
             }
         }
     }
