@@ -11,9 +11,9 @@ Mac App Store.
 
 ## Status
 
-**Bucketeer 1.0 for the Mac App Store.** The 1.0 feature set is complete
-on the `development` branch and goes through the release branches
-`test → beta → main` before submission. See [`CHANGELOG.md`](CHANGELOG.md)
+**Bucketeer 1.0 for the Mac App Store** is in release testing. Follow
+the [release checklist](docs/RELEASE_v1.0.md) for the status of the
+signed build, purchase tests and store metadata. See [`CHANGELOG.md`](CHANGELOG.md)
 for the development history.
 
 ---
@@ -44,8 +44,11 @@ for the development history.
 - **Quick Look preview** for any file type macOS can show
 - **Drag and drop** between Finder and Bucketeer
 - **Multipart upload and download** with parallel parts and live progress
-- **Resumable transfers**: an interrupted upload continues where it stopped
-- **Bandwidth limit** for all transfers
+- **Resume an interrupted S3 upload** by adding the unchanged file to
+  the same destination again. This applies to files of at least 50 MiB
+  without client-side encryption. Downloads and Azure uploads start over.
+- **Bandwidth control** uses chunk sizes for Azure block blobs and
+  progress estimates for S3, so S3 throughput can vary above the limit.
 - **Object actions**: new folder, rename, delete, download
 - **Open / Open With**: edit an object in any Mac app; every save is
   uploaded back, and a change on the server in the meantime leads to a
@@ -86,7 +89,10 @@ for the development history.
   File Provider extension. Server-side changes
   reach Finder when you refresh the bucket; a Finder save over a newer
   server version becomes a conflict copy. Buckets with client-side
-  encryption cannot be mounted in this version.
+  encryption cannot be mounted in this version. When you unmount,
+  Bucketeer asks macOS to preserve pending edits and offers to reveal
+  the recovery folder if macOS returns one. Unmount every bucket before
+  deleting its account.
 - **Sync jobs**: copy, move or mirror between buckets, across accounts
   and providers (S3 ↔ Azure included), or between a local folder and a
   bucket; run by hand, at launch, on a schedule or when the local folder
@@ -101,8 +107,9 @@ for the development history.
 ### Privacy
 
 No Bucketeer server, no user account, no analytics, no tracking SDKs.
-Account metadata, logs and caches stay on the Mac. Network traffic goes
-only to the storage endpoints you configure and to Apple for purchases.
+Bucketeer keeps account metadata, logs and caches on your Mac. It connects
+to your configured storage endpoints and to Apple for StoreKit purchases.
+Opening **Support & Feature Requests** in Settings loads the support portal.
 Details in the [Privacy Policy](Bucketeer/Resources/Legal/PRIVACY_POLICY.md).
 
 ---
@@ -113,7 +120,7 @@ Details in the [Privacy Policy](Bucketeer/Resources/Legal/PRIVACY_POLICY.md).
 |---|:---:|:---:|
 | Accounts, all nine provider presets | ✅ | ✅ |
 | Browse, Quick Look, search | ✅ | ✅ |
-| Upload, download, drag and drop, resumable transfers, bandwidth limit | ✅ | ✅ |
+| Upload, download, drag and drop, resumable S3 uploads, bandwidth control | ✅ | ✅ |
 | Rename, delete, new folder, presigned links | ✅ | ✅ |
 | Open / Open With with upload of saves and conflict copies | ✅ | ✅ |
 | Dashboard, versions, metadata and tags, lifecycle / policy / CORS viewer | ✅ | ✅ |
@@ -146,6 +153,8 @@ without any charge, and the Pro Lifetime price.
 | [`PHASE_9_SETUP.md`](PHASE_9_SETUP.md) | One-time setup for the File Provider extension identifiers |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Branch model, coding standards, review process |
 | [`CHANGELOG.md`](CHANGELOG.md) | Development history |
+| [`docs/RELEASE_v1.0.md`](docs/RELEASE_v1.0.md) | Release checks and signed TestFlight smoke tests |
+| [`docs/AVAILABILITY.md`](docs/AVAILABILITY.md) | Storefronts for the app, trial and Lifetime |
 | [`docs/APP_STORE_METADATA.md`](docs/APP_STORE_METADATA.md) | App Store Connect copy and launch checklist |
 
 ---

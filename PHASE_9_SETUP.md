@@ -61,11 +61,8 @@ no-op once the target exists. What it wired:
   `GENERATE_INFOPLIST_FILE = NO`,
   `CODE_SIGN_ENTITLEMENTS = Bucketeer File Provider/BucketeerFileProvider.entitlements`,
   `APPLICATION_EXTENSION_API_ONLY = YES`
-- **`MACOSX_DEPLOYMENT_TARGET = 14.1`** for the extension (the host
-  stays 14.0). `NSFileProviderError.providerDomainNotFound` is a
-  FileProvider API-v6.0 symbol = macOS 14.1, so the extension needs
-  14.1. Consequence: Mount-as-Drive requires macOS 14.1+; the rest of
-  the app runs on 14.0. This split is App-Store-legal.
+- **`MACOSX_DEPLOYMENT_TARGET = 15.8`** for the host, File Provider
+  extension and tests. The Core package uses the same minimum.
 - Host: target dependency on the extension + an *Embed Foundation
   Extensions* copy-files phase (PlugIns) that bundles the `.appex`
 

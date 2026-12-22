@@ -14,7 +14,6 @@ Store; what's below is the developer / contributor workflow.
 | **Xcode** | 16.0 | Build the host app + extension targets |
 | **Swift toolchain** | 6.0 | Bundled with Xcode 16; `swift test` for the Core package |
 | **Apple Developer account** | Free for local debug, paid for shared App Group / Keychain / IAP work | Code signing for any signed run |
-| Optional: **codex CLI** | 0.130+ | Multi-agent code review (`codex exec`) |
 | Optional: **jq, python3** | system-default | The legal-doc and translation merge scripts use both |
 
 The repository ships no Homebrew dependency. Everything else is Swift
@@ -60,7 +59,6 @@ suites.
 (Swift Testing: `import Testing`, `@Test`, `#expect`).
 
 ```bash
-swift test --package-path BucketeerCore               # all (~140 tests, ~3 s)
 swift test --package-path BucketeerCore --filter SyncPlanner
 ```
 
@@ -71,14 +69,14 @@ An XCTest bundle **without a test host**: it compiles the host sources
 string catalog, so running it never launches Bucketeer.app.
 
 ```bash
-xcodebuild -project Bucketeer.xcodeproj -scheme BucketeerTests \
-  -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO test
-# one suite:  -only-testing:BucketeerTests/SyncEngineSchedulingTests
+xcodebuild -project Bucketeer.xcodeproj -scheme Bucketeer \
+  -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO \
+  -only-testing:BucketeerTests/MountControllerTests test
 ```
 
 - `*RenderTests` render each screen and sheet in empty / populated /
   error states into an off-screen window that is never shown, check the
-  key content with Vision OCR and write PNGs for a visual check.
+  key content with Vision OCR and keep failed renders as XCTest attachments.
 - `AppContainer(configuration:)` with `.inMemory` stores, an in-memory
   Keychain (`InMemoryKeychain`) and object store (`InMemoryS3Browser`,
   shared with the Core tests) keeps tests away from real data, the
@@ -86,6 +84,27 @@ xcodebuild -project Bucketeer.xcodeproj -scheme BucketeerTests \
 - The target is created by `scripts/add_test_target.rb`.
 
 ---
+
+### App icon and build identification
+
+Edit `Bucketeer/AppIcon.icon` in Icon Composer. Keep the cloud, bucket
+and handle in separate SVG layers. Run the following from the repository
+root with a full Xcode installation selected (verified with Xcode 27.2).
+
+```bash
+swift scripts/generate_app_icon.swift
+sh ci_scripts/ci_pre_xcodebuild.sh
+```
+
+The generator renders the default macOS appearance at 1024 pixels and
+writes all ten sizes listed in `AppIcon.appiconset/Contents.json`.
+Pass an output directory to compare the exports without updating the
+catalog. Inspect the icon at 16 and 32 pixels and in dark and tinted
+appearances before committing the source and fallback PNGs together.
+
+Xcode Cloud's post-clone script records the branch and short commit in
+the app plist. Double-click the icon in About to show the build source.
+An unstamped checkout displays `local build`.
 
 ## 4. Daily build commands
 
@@ -229,9 +248,11 @@ screenshot recaptures. Counts take precedence if both forms are present.
 
 ## 9. Adding a new language
 
-`Localizable.xcstrings` is the single string catalog at
-`Bucketeer/Resources/Localizable.xcstrings`. The standard supported
-languages are `en, de, es, fr, it, ja, ko, nl, pl, pt-BR`.
+The interface uses `Bucketeer/Resources/Localizable.xcstrings`.
+Shortcut phrases use `AppShortcuts.xcstrings`. The app bundle declares
+21 localizations through `InfoPlist.strings`.
+
+`cs`, `da`, `de`, `el`, `en`, `en-GB`, `es`, `fi`, `fr`, `hu`, `it`, `ja`, `ko`, `nb`, `nl`, `pl`, `pt-BR`, `pt-PT`, `ru`, `sv`, `tr`.
 
 To add another language:
 
@@ -262,4 +283,3 @@ mirrors to other locales.
 | BucketeerCore public surface | `BucketeerCore/Sources/BucketeerCore/` |
 | All legal docs | `Bucketeer/Resources/Legal/` |
 | Contributing rules | `CONTRIBUTING.md` |
-| Per-phase changelog | `CHANGELOG.md` |

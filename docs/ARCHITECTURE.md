@@ -577,10 +577,26 @@ sequenceDiagram
         Ext->>Ext: fetch, create or modify proceeds
     end
 
-    UI->>MC: unmount(account, bucket)
-    MC->>Reg: remove(identifier)
-    MC->>Reg: identifiers()
+    UI->>MC: confirm unmount for original account and bucket
+    MC->>MC: reserve domain
+    MC->>Reg: remove(identifier, mode: .preserveDirtyUserData)
+    alt macOS returns a recovery folder
+        Reg-->>MC: URL
+        MC-->>UI: queue folder for Reveal in Finder
+    else removal fails
+        Reg-->>MC: error
+        MC-->>UI: lastError
+    end
+    opt removal succeeded
+        MC->>Reg: identifiers()
+    end
+    MC->>MC: release domain
 ```
+
+Account removal uses `whileAccountUnmounted`. It refuses to delete
+credentials when a mount is in progress, an account has a registered
+domain, or the registry cannot be read. New mounts for that account
+wait for a retry while the deletion is running.
 
 ### 3.2 Server changes and Finder save conflicts
 
@@ -892,9 +908,10 @@ flowchart TD
     Route{{"item.account.provider.family"}}
     Route -->|"s3"| Size{{"item.fileSize"}}
     Route -->|"azureBlob"| Azure["AzureBlobTransporter<br/>(8 MiB blocks, ≤4 parallel,<br/>ranged 206-only download)<br/>(13.2) limiter charged per block"]
-    Size -->|"≥ 50 MB, not sealed for this upload"| Resumable["(13.10) S3ResumableUploader<br/>createMultipartUpload → listParts →<br/>uploadPart loop with per-part<br/>SwiftData checkpoint + mtime fingerprint<br/>→ completeMultipartUpload"]
-    Size -->|"5–50 MB"| Soto["Soto multipartUpload helper<br/>(13.2) limiter charged per progress delta"]
-    Size -->|"< 5 MB"| SinglePut["putObject single shot<br/>(13.2) limiter charged once"]
+    Size -->|"≥ 50 MiB, unencrypted unconditional upload"| Resumable["(13.10) S3ResumableUploader<br/>createMultipartUpload → listParts →<br/>uploadPart loop with per-part<br/>SwiftData checkpoint + mtime fingerprint<br/>→ completeMultipartUpload"]
+    Size -->|"other uploads over 8 MiB"| Soto["S3FileUpload buffered parts<br/>(13.2) limiter charged per progress delta"]
+    Size -->|"uploads up to 8 MiB"| SinglePut["putObject single shot<br/>(13.2) limiter charged once"]
+    Size -->|"download"| Progress
     Resumable --> Progress
     Soto --> Progress
     SinglePut --> Progress
@@ -915,6 +932,16 @@ flowchart TD
     Terminal --> Suspend
 ```
 
+To resume an interrupted S3 upload, add the unchanged local file to
+the same account, bucket and key. S3 progress callbacks provide an
+estimate for the bandwidth limiter. Azure block uploads charge chunks
+directly.
+
+Browser dialogs retain the account, bucket, prefix and selection they
+need before presenting a confirmation or file picker. A deep link can
+change the visible bucket during that time. Delete, rename and folder
+creation use the captured destination, including for the activity log.
+
 ### 6.1 Trash, cross-account, auto-tag co-tenants
 
 Three host services hang off the same TransferManager + activity-log
@@ -925,7 +952,7 @@ instead of plaintext).
 
 ```mermaid
 flowchart LR
-    Browser["BrowserViewModel.delete(keys)"]
+    Browser["BrowserViewModel.delete(keys:account:bucket:)"]
     Browser --> TC["TrashCoordinator.recordDeletion<br/>HEAD + parallel cached downloads<br/>(bypassDecryption: true)"]
     TC --> ProviderDelete["S3Browsing.delete on provider"]
     Browser -. provider delete .-> ProviderDelete
@@ -1023,9 +1050,10 @@ sequenceDiagram
 One AES-256 key per (account, bucket). Metadata lives in the host's
 `BucketeerEncryptionKeys.store` (SwiftData), the raw 32 bytes in the
 Keychain (`kSecAttrAccessibleWhenUnlocked`, not synchronizable). The
-key never leaves the Mac and cannot be exported; losing it makes the
-bucket's envelopes unreadable. There is no rotation in 1.0: creating
-a second key for the same bucket is refused.
+user can explicitly export a passphrase-protected
+[.bktkeys backup](KEY_BACKUP_FORMAT.md). Losing the last usable copy of
+a key makes its envelopes unreadable. Version 1.0 refuses to create a
+second key for the same bucket.
 
 ```mermaid
 stateDiagram-v2
@@ -1191,37 +1219,16 @@ flowchart LR
 
 ## 8. Test architecture
 
-Tests live in `BucketeerCore/Tests/BucketeerCoreTests/`. `swift test`
-runs them in ~25 ms; no Xcode test target is required.
-
-| Suite | Tests | What it locks |
+| Layer | Runner | What it verifies |
 |---|---|---|
-| `AzureSharedKeySigner` | 10 | StringToSign construction, canonical headers/resource, GET vs PUT Content-Length, signed Authorization shape |
-| `AzureRequestBuilder` | 9 | URL composition, slash preservation, percent encoding, block-ID equal-length invariant, blockListXML body |
-| `AzureListXMLParser` | 6 | container listing, blob listing with BlobPrefix + NextMarker, error envelope parse |
-| `S3ClientFactory.endpoint` | 12 | per-provider URL templates (AWS, Civo, R2, B2, Wasabi, DO, Storj, Azure default + sovereign, Custom) |
-| `S3Provider` | 11 | defaults, family routing, picker visibility flags, accountID requirements |
-| `SyncPlanner` | 19 | plan computation, prefix relocation, name+size vs name+ETag, mirror deletes respect globs, 5 local-folder cases |
-| `ProAccessResolver` | 11 | lifetime wins, trial window from originalPurchaseDate, expiry boundary, revoked trial and lifetime, earliest trial, unknown products, days remaining |
-| `OpenWithRoundTrip` + `ConflictCopyName` | 19 | no-op saves skipped, If-Match upload, next save on the write's own ETag, foreign write right after our upload not adopted, 412 / changed / deleted → create-only conflict copy, two same-second conflicts keep both copies, taken names retried (bounded), saves follow the copy, unregistered files, quoted ETags, copy-name dot rules, random tags |
-| Open With recovery (`OpenWithWorkspace`, `close`, `retry`) | 8 | clean close removes, offline save kept with object + base ETag, edit during the final upload kept, crash survivor kept / clean leftover removed, synced file not taken for a survivor, retry against original base, failed retry stays, discard |
-| `FinderChangeState` + `ETag.matches` | 10 | updated / deleted diff, quoted ETags, anchor, tracked prefixes, vanished folders pruned, partial listing keeps other prefixes, record bumps revision, unknown base or missing object never matches |
-| `FinderChangeTracker` | 6 | deletion after folder enumeration, paginated folder, folder recorded during a listing (suspended lister), two requests from one anchor, cancelled request, unknown anchor |
-| `LocalFolderWriter.safeChildURL` | 6 | empty / absolute / `..` / `.` / legitimate paths |
-| `BandwidthLimiter` (13.2) | 5 | unlimited fast-path, sub-burst, deficit-sleep loop, mid-flight toggle, `currentLimit` |
-| `BucketStatsCollector` + `ProviderPricing` (13.5) | 6 | top-N maintenance, every provider rate, AWS GB precision, zero bytes |
-| `AutoTagRuleEvaluator` (13.8) | 6 | empty list, disabled rules, empty-matches-all, `*`/`?` glob, case-insensitive MIME prefix, merge order |
-| `BucketeerDeepLink` (13.11) | 9+4 | grammar round-trip per case, prefix variants, bad UUID, missing bucket, case-insensitive scheme, percent-encoded key, query string ignored |
-| `BucketeerEnvelope` (13.15 + audit fix) | 9 | round-trip, header layout, wrong-key auth fail, garbage reject, prefix detection, tamper detection, **empty plaintext** (audit low #1), **version tamper** + **reserved tamper** (audit medium #1) |
-| `StreamingEnvelope` (#39) | 4 | 64 MiB file round trip with per-call I/O bounded by one segment, v0x01 and v0x02 fixtures written outside the app, truncation / reorder / append / bit flip / header changes fail and leave the download untouched, segment boundaries 0, 1, S, 2S, 2S+1 |
-| `TrashedItem.displayName` | 4 | multi-segment, single-segment, empty, trailing-slash folder-style |
-| **Total, all Core suites incl. those not listed** | **164** | test functions as of 2026-11-02 |
+| `BucketeerCore/Tests/BucketeerCoreTests` | Swift Testing | Provider requests and parsing, transfer planning, entitlement rules, key backup, conflict copies and recovery |
+| `BucketeerTests` | XCTest, shared `Bucketeer` scheme | Account and Keychain failures, pending browser actions, mount lifecycle, support navigation and off-screen renders |
+| Signed macOS build | TestFlight | Shared entitlements, Finder domains, persisted credentials and StoreKit purchase and restore |
 
-Pure logic that lived in host classes was extracted to Core in three
-waves (SyncPlanner, trial rules, LocalFolderWriter) and then
-incrementally per 13.x phase whenever the work was deterministic
-(envelope, evaluator, fingerprint, parser). Core tests run in ~3 s
-end-to-end; no Xcode test target is required.
+The XCTest bundle runs without launching the app. A StoreKit session
+requires a runner with a registered bundle identifier. A skipped
+paywall render leaves purchase testing open. See [developer setup](DEVELOPER_SETUP.md)
+and the [signed smoke tests](RELEASE_v1.0.md#testflight-smoke-test-plan).
 
 ---
 

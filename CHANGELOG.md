@@ -6,12 +6,25 @@ Europe/Berlin local time. This is the developer-facing changelog; the
 user-facing **What's New** copy for each App Store release lives in
 `docs/APP_STORE_METADATA.md`.
 
-The first shipped version is **v1.0.0** to the Mac App Store. Everything
+The first planned Mac App Store release is **1.0**. Everything
 before that is internal phase work on the `development` branch.
 
 ---
 
 ## [Unreleased] — `development` branch
+
+### Release candidate
+- Account edits and connection tests check for missing credentials even
+  when the saved Keychain item is unavailable (#89).
+- Unmounting requests preservation of unsent Finder changes. Bucketeer
+  offers to show the recovery folder and blocks account deletion while
+  a bucket is mounted (#90).
+- Browser confirmations keep their original destination if a deep link
+  changes the active account or bucket (#91).
+- The new app icon uses a gold bucket, a steel handle and a cloud.
+  Icon Composer supplies the layers and the ten classic macOS sizes.
+- Settings opens the support form in the app. Double-clicking the About
+  icon reveals the branch and commit for builds stamped in Xcode Cloud.
 
 ### Safe mirror deletes (#80)
 - A sync job with a local folder leaves dot paths (`.htaccess`,
