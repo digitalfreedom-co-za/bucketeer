@@ -1,7 +1,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
-  <g transform="matrix(1.242718 0 0 1.242718 -124.2718 -124.2718)" fill="#262030">
-    <path d="M278,402 C278,153 746,153 746,402" fill="none" stroke="#262030" stroke-width="44" stroke-linecap="round"/>
-    <path d="M272,410 L752,410 L689,777 Q686,802 660,802 L364,802 Q338,802 335,777 Z"/>
-    <rect x="238" y="370" width="548" height="72" rx="36"/>
-  </g>
+  <defs>
+    <linearGradient id="gold">
+      <stop stop-color="#F18708"/>
+      <stop offset=".09" stop-color="#FFB325"/>
+      <stop offset=".23" stop-color="#FFE28A"/>
+      <stop offset=".48" stop-color="#FFCE41"/>
+      <stop offset=".72" stop-color="#FFB015"/>
+      <stop offset=".95" stop-color="#F88208"/>
+      <stop offset="1" stop-color="#FFB139"/>
+    </linearGradient>
+    <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#B43800" stop-opacity=".85"/>
+      <stop offset=".22" stop-color="#FFAA12" stop-opacity="0"/>
+      <stop offset=".83" stop-color="#F68006" stop-opacity="0"/>
+      <stop offset="1" stop-color="#DE5700" stop-opacity=".6"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#FFB122"/>
+      <stop offset=".24" stop-color="#FFF1AA"/>
+      <stop offset=".65" stop-color="#FFD344"/>
+      <stop offset=".94" stop-color="#FF9F05"/>
+      <stop offset="1" stop-color="#FFCA3E"/>
+    </linearGradient>
+    <linearGradient id="well" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#7E3107"/>
+      <stop offset=".6" stop-color="#DB6504"/>
+      <stop offset="1" stop-color="#FFAD20"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#gold)" d="M203 394 H821 L749 782 C740 842 662 877 512 877 C362 877 284 842 275 782 Z"/>
+  <path fill="url(#shade)" d="M203 394 H821 L749 782 C740 842 662 877 512 877 C362 877 284 842 275 782 Z"/>
+  <path fill="url(#edge)" d="M169 387 C169 290 855 290 855 387 V420 C855 536 169 536 169 420 Z"/>
+  <ellipse cx="512" cy="387" rx="343" ry="78" fill="#FFE89B"/>
+  <ellipse cx="512" cy="385" rx="304" ry="53" fill="url(#well)"/>
 </svg>

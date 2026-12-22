@@ -15,17 +15,23 @@ REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 echo "Bucketeer CI — pre-xcodebuild preflight"
 echo "========================================"
 
-# 1. Refuse to build if the App Icon source is missing. macOS 14+
-#    accepts a single-resource icon set; we just need *something*
-#    in the AppIcon.appiconset directory.
-ICONSET="$REPO_ROOT/Bucketeer/Assets.xcassets/AppIcon.appiconset"
-if [ -d "$ICONSET" ]; then
-  icon_pngs=$(find "$ICONSET" -name "*.png" 2>/dev/null | wc -l | tr -d ' ')
-  if [ "$icon_pngs" -eq 0 ]; then
-    echo "::warning::No PNG assets in $ICONSET — the App Store will reject this build."
-    echo "Add the 1024×1024 (or per-slot) icon assets before pushing to test/beta/main."
+# The Composer layers and the classic fallback ship together.
+check_asset() {
+  if [ ! -s "$REPO_ROOT/Bucketeer/$1" ]; then
+    echo "::error::Missing or empty icon asset: $1"
+    exit 1
   fi
-fi
+}
+check_asset "AppIcon.icon/icon.json"
+for layer in cloud bucket handle; do
+  check_asset "AppIcon.icon/Assets/$layer.svg"
+done
+catalog="Assets.xcassets/AppIcon.appiconset"
+check_asset "$catalog/Contents.json"
+for size in 16 32 128 256 512; do
+  check_asset "$catalog/icon_${size}x${size}.png"
+  check_asset "$catalog/icon_${size}x${size}@2x.png"
+done
 
 # 2. Surface any TODO-blocker markers the team uses for stop-the-ship
 #    work-in-progress notes. Adjust the pattern when your team picks
