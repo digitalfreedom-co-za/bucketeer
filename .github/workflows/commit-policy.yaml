@@ -1,0 +1,12 @@
+name: Commit Message Policy
+
+on:
+  pull_request:
+    branches: [main, test, beta, development]
+
+permissions:
+  contents: read
+
+jobs:
+  commit-policy:
+    uses: digitalfreedom-co-za/org-ci-config/.github/workflows/commit-message-policy.yaml@main

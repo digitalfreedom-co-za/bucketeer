@@ -19,6 +19,7 @@ xcuserdata/
 *.dSYM
 *.ipa
 *.xcarchive
+*.profraw
 
 # Swift Package Manager
 .swiftpm/
