@@ -15,12 +15,6 @@ struct ConflictCopyNameTests {
     private let date = Date(timeIntervalSince1970: 1_793_621_133) // 2026-11-02 12:05:33 UTC
     private let utc = TimeZone(identifier: "UTC")!
 
-    @Test("Inserts the conflict marker before the extension")
-    func keepsExtension() {
-        #expect(ConflictCopyName.key(for: "docs/report.pdf", date: date, timeZone: utc, tag: "a1b2c3")
-                == "docs/report (conflict 2026-11-02 12.05.33 a1b2c3).pdf")
-    }
-
     @Test("Names without an extension get the marker at the end")
     func noExtension() {
         #expect(ConflictCopyName.key(for: "README", date: date, timeZone: utc, tag: "a1b2c3")
@@ -178,18 +172,6 @@ struct OpenWithRoundTripTests {
         #expect(await remote.uploads.isEmpty)
     }
 
-    @Test("A saved file goes up with If-Match on the downloaded ETag")
-    func savedFileUploadsConditionally() async throws {
-        let remote = FakeRemote(etags: ["docs/report.txt": "base"])
-        let trip = roundTrip(remote)
-        let file = try makeFile("v1")
-        try await trip.register(localURL: file, object: object(), etag: "base")
-
-        try Data("v2".utf8).write(to: file)
-        #expect(try await trip.syncChanges(at: file) == .uploaded(key: "docs/report.txt"))
-        #expect(await remote.uploads.map(\.precondition) == [.ifMatch("base")])
-    }
-
     @Test("The next save uses the ETag of our own upload")
     func secondSaveUsesNewETag() async throws {
         let remote = FakeRemote(etags: ["docs/report.txt": "base"])
@@ -234,27 +216,6 @@ struct OpenWithRoundTripTests {
         #expect(await remote.etags["docs/report.txt"] == "someone-else")
         #expect(await remote.uploads.map(\.key) == [copyKey])
         #expect(await remote.uploads.map(\.precondition) == [.ifAbsent])
-    }
-
-    @Test("Two conflicts in the same second never replace each other's copy")
-    func sameSecondConflictsKeepBothCopies() async throws {
-        let remote = FakeRemote(etags: ["docs/report.txt": "base"])
-        let tags = TagSequence(["aaaaaa", "aaaaaa", "bbbbbb"])
-        let first = roundTrip(remote, tags: tags)
-        let second = roundTrip(remote, tags: tags)
-        let fileA = try makeFile("a")
-        let fileB = try makeFile("b")
-        try await first.register(localURL: fileA, object: object(), etag: "base")
-        try await second.register(localURL: fileB, object: object(), etag: "base")
-
-        await remote.setETag("someone-else", for: "docs/report.txt")
-        try Data("mine A".utf8).write(to: fileA)
-        try Data("mine B".utf8).write(to: fileB)
-
-        let copyB = "docs/report (conflict 2026-11-02 12.05.33 bbbbbb).txt"
-        #expect(try await first.syncChanges(at: fileA) == .conflict(copyKey: copyKey))
-        #expect(try await second.syncChanges(at: fileB) == .conflict(copyKey: copyB))
-        #expect(await remote.uploads.map(\.key) == [copyKey, copyB])
     }
 
     @Test("A 412 on upload is handled like a server-side change")

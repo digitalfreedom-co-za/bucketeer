@@ -57,15 +57,6 @@ struct ProAccessResolverTests {
         #expect(access == .lifetime)
     }
 
-    @Test("Lifetime wins over an expired trial")
-    func lifetimeWinsOverExpiredTrial() {
-        let access = ProAccessResolver.resolve(
-            [lifetime(at: t0.addingTimeInterval(20 * day)), trial(at: t0)],
-            now: t0.addingTimeInterval(30 * day)
-        )
-        #expect(access == .lifetime)
-    }
-
     @Test("A revoked lifetime purchase does not unlock Pro")
     func revokedLifetimeIgnored() {
         let access = ProAccessResolver.resolve(

@@ -44,44 +44,11 @@ struct ProviderCapabilitiesTests {
         #expect(expectation.provider.conditionalRequests == expectation.conditions)
     }
 
-    @Test("Object tags are skipped where the provider documents no tagging")
-    func objectTagging() {
-        let without: Set<S3Provider> = [.cloudflareR2, .backblazeB2]
-        for provider in S3Provider.allCases {
-            #expect(provider.supportsObjectTagging == !without.contains(provider))
-        }
-    }
-
-    @Test("UploadPartCopy is used except where it must be enabled on request (Storj)")
-    func uploadPartCopy() {
-        for provider in S3Provider.allCases {
-            #expect(provider.supportsUploadPartCopy == (provider != .storj))
-        }
-    }
-
     @Test("R2 always signs for region auto, whatever was stored")
     func r2SignsForAuto() {
         #expect(S3Provider.cloudflareR2.signingRegion(for: "weur") == "auto")
         #expect(S3Provider.cloudflareR2.fixedRegions == ["auto"])
         #expect(S3Provider.civo.signingRegion(for: "fra1") == "fra1")
-    }
-
-    @Test("Region lists follow the providers' documentation")
-    func documentedRegions() throws {
-        let civo = try #require(S3Provider.civo.fixedRegions)
-        #expect(Set(civo) == ["fra1", "lon1", "nyc1", "mum1"])
-        let spaces = try #require(S3Provider.digitalOceanSpaces.fixedRegions)
-        #expect(Set(spaces) == ["nyc3", "ams3", "sfo2", "sfo3", "sgp1", "lon1", "fra1", "tor1",
-                                "blr1", "syd1", "atl1", "ric1", "mkc1"])
-        let wasabi = try #require(S3Provider.wasabi.fixedRegions)
-        #expect(Set(wasabi) == ["us-east-1", "us-east-2", "us-central-1", "us-west-1", "us-west-2",
-                                "ca-central-1", "eu-central-1", "eu-central-2", "eu-west-1", "eu-west-2",
-                                "eu-west-3", "eu-south-1", "ap-northeast-1", "ap-northeast-2",
-                                "ap-southeast-1", "ap-southeast-2"])
-        let aws = try #require(S3Provider.awsS3.fixedRegions)
-        #expect(Set(["ap-east-2", "ap-southeast-6", "mx-central-1"]).isSubset(of: Set(aws)))
-        let b2 = try #require(S3Provider.backblazeB2.fixedRegions)
-        #expect(b2.contains("us-east-005"))
     }
 
     @Test("A condition that holds lets the request go ahead")

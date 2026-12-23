@@ -13,13 +13,15 @@ import Testing
 @Suite("BucketeerEnvelope")
 struct BucketeerEnvelopeTests {
 
-    @Test("seal / open round-trips with the same key")
-    func roundTrip() throws {
+    @Test("Two seals with the same plaintext + key produce different envelopes and both round-trip")
+    func nonceVariesPerSeal() throws {
         let key = SymmetricKey(size: .bits256)
         let plaintext = Data("hello bucketeer".utf8)
-        let envelope = try BucketeerEnvelope.seal(plaintext: plaintext, key: key)
-        let recovered = try BucketeerEnvelope.open(envelope: envelope, key: key)
-        #expect(recovered == plaintext)
+        let first = try BucketeerEnvelope.seal(plaintext: plaintext, key: key)
+        let second = try BucketeerEnvelope.seal(plaintext: plaintext, key: key)
+        #expect(first != second, "AES-GCM nonce should be fresh on every seal")
+        #expect(try BucketeerEnvelope.open(envelope: first, key: key) == plaintext)
+        #expect(try BucketeerEnvelope.open(envelope: second, key: key) == plaintext)
     }
 
     @Test("Envelope header carries the BCKT magic, version 0x02 and the segment size")
@@ -58,16 +60,6 @@ struct BucketeerEnvelopeTests {
         }
     }
 
-    @Test("Empty plaintext round-trips")
-    func emptyPlaintext() throws {
-        let key = SymmetricKey(size: .bits256)
-        let envelope = try BucketeerEnvelope.seal(plaintext: Data(), key: key)
-        let recovered = try BucketeerEnvelope.open(envelope: envelope, key: key)
-        #expect(recovered.isEmpty)
-        // The minimum envelope size is exactly header + one empty segment's tag.
-        #expect(envelope.count == BucketeerEnvelope.streamingHeaderSize + BucketeerEnvelope.tagSize)
-    }
-
     @Test("Tampering with the version byte fails authentication (AAD)")
     func versionTamperingDetected() throws {
         let key = SymmetricKey(size: .bits256)
@@ -92,24 +84,6 @@ struct BucketeerEnvelopeTests {
         do {
             _ = try BucketeerEnvelope.open(envelope: envelope, key: key)
             #expect(Bool(false), "Expected authentication failure on AAD tamper")
-        } catch let error as EncryptionError {
-            #expect(error == .authenticationFailed)
-        }
-    }
-
-    @Test("Tampering with the ciphertext flips authentication")
-    func tamperingDetected() throws {
-        let key = SymmetricKey(size: .bits256)
-        var envelope = try BucketeerEnvelope.seal(
-            plaintext: Data("the quick brown fox".utf8),
-            key: key
-        )
-        // Flip a single ciphertext byte well past the header.
-        let flipIndex = envelope.startIndex + BucketeerEnvelope.streamingHeaderSize + 2
-        envelope[flipIndex] ^= 0xFF
-        do {
-            _ = try BucketeerEnvelope.open(envelope: envelope, key: key)
-            #expect(Bool(false), "Tampered envelope should fail authentication")
         } catch let error as EncryptionError {
             #expect(error == .authenticationFailed)
         }

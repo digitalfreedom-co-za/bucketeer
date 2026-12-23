@@ -106,14 +106,10 @@ struct AzureListXMLParserTests {
         #expect(result?.message == "The specified blob does not exist.")
     }
 
-    @Test("parseError returns nil for non-error XML")
+    @Test("parseError returns nil for non-error or empty XML")
     func parseErrorRejectsNonError() {
         let xml = "<?xml version=\"1.0\"?><Hello/>"
         #expect(AzureListXMLParser.parseError(Data(xml.utf8)) == nil)
-    }
-
-    @Test("parseError returns nil for empty body")
-    func parseErrorEmpty() {
         #expect(AzureListXMLParser.parseError(Data()) == nil)
     }
 }

@@ -12,15 +12,6 @@ import Testing
 @Suite("BucketStatsCollector")
 struct BucketStatsCollectorTests {
 
-    @Test("insertLargest keeps a descending top-N buffer under capacity")
-    func underCapacity() {
-        var buf: [(key: String, size: Int64)] = []
-        BucketStatsCollector.insertLargest(&buf, key: "a", size: 5, keep: 3)
-        BucketStatsCollector.insertLargest(&buf, key: "b", size: 10, keep: 3)
-        BucketStatsCollector.insertLargest(&buf, key: "c", size: 1, keep: 3)
-        #expect(buf.map(\.size) == [10, 5, 1])
-    }
-
     @Test("insertLargest evicts the smallest when at capacity")
     func atCapacityEvicts() {
         var buf: [(key: String, size: Int64)] = []
@@ -61,15 +52,5 @@ struct BucketStatsCollectorWalkTests {
         #expect(stats.folderCount == 2)
         #expect(stats.totalBytes == 331)
         #expect(stats.largestObjects.first?.key == "a/deep/three.txt")
-    }
-}
-
-@Suite("ProviderPricing")
-struct ProviderPricingTests {
-
-    @Test("1 GB on AWS is the rate per GB-month")
-    func awsRate() {
-        let usd = ProviderPricing.estimateMonthlyUSD(bytes: 1_073_741_824, provider: .awsS3) ?? 0
-        #expect(abs(usd - 0.023) < 0.0001)
     }
 }

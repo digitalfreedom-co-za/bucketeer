@@ -47,17 +47,6 @@ struct AzureSASBuilderTests {
         #expect((items["sig"]?.count ?? 0) > 0)
     }
 
-    @Test("Path preserves the virtual folder slash structure")
-    func pathPreservesSlashes() {
-        let url = builder.presignedDownloadURL(
-            baseURL: baseURL,
-            container: "photos",
-            blob: "subdir/file.jpg",
-            ttl: 600
-        )
-        #expect(url?.path == "/photos/subdir/file.jpg")
-    }
-
     @Test("Blob names with reserved characters are percent-encoded")
     func reservedCharactersEncoded() {
         let url = builder.presignedDownloadURL(

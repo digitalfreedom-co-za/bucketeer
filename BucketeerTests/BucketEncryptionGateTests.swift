@@ -91,18 +91,12 @@ final class BucketEncryptionGateTests: XCTestCase {
 
     // MARK: - Encrypted to plain
 
-    func testEncryptedSourceIntoBucketWithoutKeyIsEncryptedToPlain() {
+    func testEncryptedToPlainMatrix() {
         XCTAssertTrue(isEncryptedToPlain(.encrypted, .plain))
         XCTAssertTrue(isEncryptedToPlain(.encrypted, .unknown), "an unreadable destination may have no key")
         XCTAssertTrue(isEncryptedToPlain(.unknown, .plain), "an unreadable source may be encrypted")
-    }
-
-    func testEncryptedDestinationKeepsDataEncrypted() {
         XCTAssertFalse(isEncryptedToPlain(.encrypted, .encrypted))
         XCTAssertFalse(isEncryptedToPlain(.unknown, .encrypted))
-    }
-
-    func testPlainSourceNeverCounts() {
         XCTAssertFalse(isEncryptedToPlain(.plain, .plain))
         XCTAssertFalse(isEncryptedToPlain(.plain, .encrypted))
         XCTAssertFalse(isEncryptedToPlain(.plain, .unknown))

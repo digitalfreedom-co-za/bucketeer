@@ -37,16 +37,10 @@ struct LocalFolderSafeChildURLTests {
         }
     }
 
-    @Test("Single .. component is rejected")
-    func singleDotDotRejected() {
-        #expect(throws: BucketeerError.self) {
-            _ = try LocalFolderWriter.safeChildURL(root: root, relativeKey: "..")
-        }
-    }
-
-    @Test("Embedded .. components are rejected")
+    @Test("Relative .. and . components are rejected")
     func embeddedDotDotRejected() {
         for badKey in [
+            "..",
             "../etc/passwd",
             "subdir/../../etc/passwd",
             "a/b/../../../outside.txt",

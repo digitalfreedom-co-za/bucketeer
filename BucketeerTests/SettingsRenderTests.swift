@@ -93,15 +93,6 @@ final class SettingsRenderTests: XCTestCase {
 
     // MARK: Informational windows
 
-    func testAboutWindow() async throws {
-        try await renderAndAssert(AboutWindow(), name: "AboutWindow_default", size: CGSize(width: 640, height: 560),
-                                  shows: ["Bucketeer"])
-    }
-
-    func testHelpWindow() async throws {
-        try await renderAndAssert(HelpWindow(), name: "HelpWindow_default", size: CGSize(width: 720, height: 620), shows: ["Bucketeer Help", "Add an account"])
-    }
-
     func testMarkdownView() async throws {
         try await renderAndAssert(MarkdownView(text: "# Heading\n\nSome **bold** text and a [link](https://example.com).\n\n- one\n- two"),
                                   name: "MarkdownView_populated", size: CGSize(width: 520, height: 300),

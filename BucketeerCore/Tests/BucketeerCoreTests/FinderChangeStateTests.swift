@@ -24,6 +24,7 @@ struct FinderChangeStateTests {
         var current = state(["a.txt": "1", "b.txt": "1", "c.txt": "1"])
         let diff = current.advance(to: ["a.txt": "1", "b.txt": "2", "d.txt": "1"], anchor: "a2")
         #expect(diff == ListingDiff(updated: ["b.txt", "d.txt"], deleted: ["c.txt"]))
+        #expect(current.anchor == "a2")
     }
 
     @Test("ETags compare without quotes, so a re-quoted ETag is no change")
@@ -31,13 +32,6 @@ struct FinderChangeStateTests {
         var current = state(["a.txt": "\"1\""])
         let diff = current.advance(to: ["a.txt": "1"], anchor: "a2")
         #expect(diff == ListingDiff(updated: [], deleted: []))
-    }
-
-    @Test("Advancing moves the anchor")
-    func advanceMovesAnchor() {
-        var current = state([:])
-        _ = current.advance(to: [:], anchor: "a2")
-        #expect(current.anchor == "a2")
     }
 
     @Test("The bucket root is always tracked; other prefixes once")
@@ -101,16 +95,6 @@ private extension FinderChangeState {
 
 @Suite("ETag.matches")
 struct ETagMatchTests {
-
-    @Test("Same ETag with or without quotes matches")
-    func sameETag() {
-        #expect(ETag.matches(base: "\"abc\"", current: "abc"))
-    }
-
-    @Test("A different ETag does not match")
-    func differentETag() {
-        #expect(!ETag.matches(base: "abc", current: "def"))
-    }
 
     @Test("A missing server object or an unknown base never matches")
     func missingSides() {

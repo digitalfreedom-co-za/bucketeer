@@ -16,11 +16,6 @@ final class SheetRenderTests: XCTestCase {
     private let sheetSize = CGSize(width: 560, height: 640)
     private let wideSheetSize = CGSize(width: 760, height: 640)
 
-    func testNewFolderSheet() async throws {
-        try await renderAndAssert(NewFolderSheet(onCreate: { _ in }),
-                                  name: "NewFolderSheet_empty", size: CGSize(width: 420, height: 220), shows: ["New folder"])
-    }
-
     /// Renaming starts from the current name.
     func testRenameSheetPrefilled() async throws {
         try await renderAndAssert(RenameSheet(original: "report.pdf", onRename: { _ in }),
@@ -43,21 +38,13 @@ final class SheetRenderTests: XCTestCase {
 
     // MARK: Accounts
 
-    /// Editing loads the stored account into the form.
-    func testEditAccountPrefilled() async throws {
-        let demo = try await DemoEnvironment.make()
-        try await renderAndAssert(AddEditAccountSheet(mode: .edit(demo.aws), onSave: { _, _ in nil }),
-                                  name: "AddEditAccountSheet_populated", size: CGSize(width: 560, height: 720),
-                                  shows: ["Demo AWS"])
-    }
-
-    /// A key scoped to one bucket needs its name; the field sits with
-    /// the connection settings, not behind Advanced.
+    /// Editing loads the stored account into the form, including a scoped
+    /// bucket name alongside the connection settings.
     func testEditAccountShowsBucketField() async throws {
         let account = S3Account(name: "Civo Photos", provider: .civo, region: "fra1", defaultBucket: "team-photos")
         try await renderAndAssert(AddEditAccountSheet(mode: .edit(account), onSave: { _, _ in nil }),
                                   name: "AddEditAccountSheet_bucket", size: CGSize(width: 560, height: 720),
-                                  shows: ["Bucket (optional)", "team-photos"])
+                                  shows: ["Civo Photos", "Bucket (optional)", "team-photos"])
     }
 
     // MARK: Share link

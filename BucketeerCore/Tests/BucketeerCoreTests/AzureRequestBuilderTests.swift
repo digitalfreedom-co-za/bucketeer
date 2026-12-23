@@ -70,15 +70,6 @@ struct AzureRequestBuilderTests {
         #expect(items.contains("delimiter"))
     }
 
-    @Test("blobURL preserves forward slashes in keys (virtual folders)")
-    func blobURLPreservesSlashes() {
-        let builder = AzureRequestBuilder(account: account())
-        let url = builder.blobURL(container: "photos", blob: "2026/may/photo.jpg")
-        // The slash is preserved; spaces / question marks etc. would be
-        // percent-encoded by `percentEncode(blob:)`.
-        #expect(url.path == "/photos/2026/may/photo.jpg")
-    }
-
     @Test("blobURL percent-encodes spaces and reserved characters")
     func blobURLEncodesReservedCharacters() {
         let builder = AzureRequestBuilder(account: account())

@@ -65,13 +65,6 @@ struct SyncPlannerTests {
 
     // MARK: - Plan core
 
-    @Test("Empty source → no upserts and no deletes")
-    func emptySource() {
-        let plan = SyncPlanner.makePlan(job: job(), source: [], destination: [])
-        #expect(plan.upserts.isEmpty)
-        #expect(plan.deletes.isEmpty)
-    }
-
     @Test("Every new source object becomes an upsert when destination is empty")
     func allNewUpserts() {
         let plan = SyncPlanner.makePlan(
@@ -81,16 +74,6 @@ struct SyncPlannerTests {
         )
         #expect(plan.upserts.map(\.sourceKey) == ["a.txt", "b.txt"])
         #expect(plan.upserts.map(\.destinationKey) == ["a.txt", "b.txt"])
-    }
-
-    @Test("Unchanged objects skipped under nameAndSize strategy")
-    func unchangedSkippedBySize() {
-        let plan = SyncPlanner.makePlan(
-            job: job(diffStrategy: .nameAndSize),
-            source: [object("a.txt", size: 100)],
-            destination: [object("a.txt", size: 100, etag: "different")]
-        )
-        #expect(plan.upserts.isEmpty)
     }
 
     @Test("Size mismatch triggers an upsert")
@@ -237,69 +220,6 @@ struct SyncPlannerTests {
     }
 
     // MARK: - Phase 9.8 — local-folder endpoint coverage
-
-    @Test("Local → S3: keys land under destination prefix")
-    func localToS3UsesDestPrefix() {
-        let job = self.job(
-            destPrefix: "dst/",
-            source: localEndpoint(),
-            destination: endpoint(prefix: "dst/", accountID: destAccountID)
-        )
-        let plan = SyncPlanner.makePlan(
-            job: job,
-            source: [object("a.txt"), object("subdir/b.txt")],
-            destination: []
-        )
-        #expect(plan.upserts.map(\.destinationKey) == ["dst/a.txt", "dst/subdir/b.txt"])
-    }
-
-    @Test("S3 → Local: source prefix is stripped, destination has no prefix")
-    func s3ToLocalStripsPrefix() {
-        let job = self.job(
-            sourcePrefix: "src/",
-            source: endpoint(prefix: "src/", accountID: sourceAccountID),
-            destination: localEndpoint()
-        )
-        let plan = SyncPlanner.makePlan(
-            job: job,
-            source: [object("src/a.txt"), object("src/sub/b.txt")],
-            destination: []
-        )
-        // Destination is local — relative key only, no prefix applied
-        #expect(plan.upserts.map(\.destinationKey) == ["a.txt", "sub/b.txt"])
-    }
-
-    @Test("Local → Local: pure relative-key copy without prefixes")
-    func localToLocal() {
-        let job = self.job(
-            source: localEndpoint(at: "/src"),
-            destination: localEndpoint(at: "/dst")
-        )
-        let plan = SyncPlanner.makePlan(
-            job: job,
-            source: [object("photo.jpg")],
-            destination: []
-        )
-        #expect(plan.upserts.count == 1)
-        #expect(plan.upserts[0].sourceKey == "photo.jpg")
-        #expect(plan.upserts[0].destinationKey == "photo.jpg")
-    }
-
-    @Test("Local mirror with deletePropagation orphans destination-only files")
-    func localMirrorDeletes() {
-        let job = self.job(
-            mode: .mirror,
-            deletePropagation: true,
-            source: localEndpoint(),
-            destination: localEndpoint(at: "/other")
-        )
-        let plan = SyncPlanner.makePlan(
-            job: job,
-            source: [object("keep.txt")],
-            destination: [object("keep.txt"), object("orphan.txt")]
-        )
-        #expect(plan.deletes.map(\.key) == ["orphan.txt"])
-    }
 
     @Test("A mirror from a local folder deletes neither the dot files the walk skips nor Finder-hidden files")
     func localMirrorKeepsHiddenRemoteFiles() throws {

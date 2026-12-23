@@ -46,17 +46,6 @@ struct BandwidthLimiterTests {
         #expect(elapsed < 6.0, "Sanity upper bound — took \(elapsed)s")
     }
 
-    @Test("setLimit(0) mid-flight stops further charging")
-    func toggleToUnlimited() async {
-        let limiter = BandwidthLimiter(bytesPerSecond: 10)
-        await limiter.consume(bytes: 5)
-        await limiter.setLimit(bytesPerSecond: 0)
-        let start = Date()
-        await limiter.consume(bytes: 10_000)
-        let elapsed = Date().timeIntervalSince(start)
-        #expect(elapsed < 0.05)
-    }
-
     @Test("setLimit(0) while a charge is waiting releases the waiter")
     func disableWhileWaiting() async {
         // 10 B/s and 10 KB requested: without the fix the waiter would

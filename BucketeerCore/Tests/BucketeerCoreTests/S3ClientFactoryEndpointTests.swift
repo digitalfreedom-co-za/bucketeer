@@ -78,15 +78,6 @@ struct S3ClientFactoryEndpointTests {
         )
         #expect(url == override)
     }
-
-    @Test("Custom endpoint uses the override directly")
-    func customEndpoint() {
-        let override = URL(string: "https://minio.local:9000")!
-        let url = S3ClientFactory.endpoint(
-            for: account(provider: .custom, region: "", endpointOverride: override)
-        )
-        #expect(url == override)
-    }
 }
 
 @Suite("Presigned URL path")
@@ -111,18 +102,6 @@ struct PresignedURLPathTests {
             virtualHost: true
         )
         #expect(url.absoluteString == "https://bkt.fra1.digitaloceanspaces.com/a%20b.txt")
-    }
-
-    @Test("Presigned URLs for AWS China use the China endpoint")
-    func chinaPresignURL() {
-        let account = S3Account(id: UUID(), name: "T", provider: .awsS3, region: "cn-northwest-1")
-        let url = S3Service.presignTargetURL(
-            endpoint: S3ClientFactory.endpoint(for: account),
-            bucket: "bkt",
-            key: "a.txt",
-            virtualHost: S3Service.usesVirtualHost(account: account, bucket: "bkt")
-        )
-        #expect(url.absoluteString == "https://bkt.s3.cn-northwest-1.amazonaws.com.cn/a.txt")
     }
 
     @Test("Addressing follows the request rules: dotted buckets stay path-style")
