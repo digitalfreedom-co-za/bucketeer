@@ -47,6 +47,17 @@ final class SheetRenderTests: XCTestCase {
                                   shows: ["Civo Photos", "Bucket (optional)", "team-photos"])
     }
 
+    /// Opening a Custom Endpoint account for editing keeps its stored
+    /// region instead of resetting it to the provider default (blank),
+    /// which also disabled Save (#100).
+    func testEditCustomAccountKeepsStoredRegion() async throws {
+        let account = S3Account(name: "MinIO", provider: .custom, region: "eu-west-3",
+                                endpointOverride: URL(string: "https://s3.example.test"), usesPathStyle: false)
+        try await renderAndAssert(AddEditAccountSheet(mode: .edit(account), onSave: { _, _ in nil }),
+                                  name: "AddEditAccountSheet_customEdit", size: CGSize(width: 560, height: 720),
+                                  shows: ["eu-west-3", "https://s3.example.test"])
+    }
+
     // MARK: Share link
 
     func testPresignedURLPopulated() async throws {

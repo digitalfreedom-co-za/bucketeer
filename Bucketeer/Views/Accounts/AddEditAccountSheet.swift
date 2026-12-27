@@ -29,18 +29,20 @@ struct AddEditAccountSheet: View {
 
     @Environment(\.dismiss) private var dismiss
 
-    @State private var name: String = ""
-    @State private var provider: S3Provider = .awsS3
-    @State private var region: String = ""
-    @State private var endpointOverride: String = ""
-    @State private var accountIdentifier: String = ""
-    @State private var defaultBucket: String = ""
-    @State private var usesPathStyle: Bool = false
+    // Seeded in `init`, not on appear: a provider set after the first
+    // render would fire `onChange(of: provider)` and replace the stored
+    // region and addressing style with the provider defaults.
+    @State private var name: String
+    @State private var provider: S3Provider
+    @State private var region: String
+    @State private var endpointOverride: String
+    @State private var accountIdentifier: String
+    @State private var defaultBucket: String
+    @State private var usesPathStyle: Bool
     @State private var accessKey: String = ""
     @State private var secretKey: String = ""
     @State private var sessionToken: String = ""
     @State private var showAdvanced: Bool = false
-    @State private var hasHydrated: Bool = false
     @State private var isSaving: Bool = false
     @State private var saveError: String?
     @State private var isTesting: Bool = false
@@ -50,6 +52,41 @@ struct AddEditAccountSheet: View {
     @State private var secretsRevealed: Bool = false
     // Keep only field availability. Showing the actual values requires authentication.
     @State private var storedKeys: (access: Bool, secret: Bool)?
+
+    init(
+        mode: Mode,
+        onSave: @escaping @MainActor (S3Account, AccountCredentials) async -> BucketeerError?,
+        onTest: (@MainActor (S3Account, AccountCredentials) async -> BucketeerError?)? = nil,
+        onLoadCredentials: (@MainActor (UUID) async throws -> AccountCredentials)? = nil
+    ) {
+        self.mode = mode
+        self.onSave = onSave
+        self.onTest = onTest
+        self.onLoadCredentials = onLoadCredentials
+        switch mode {
+        case .edit(let account):
+            // Secret material (access key, secret key, session token)
+            // stays blank — the user authenticates via Touch ID /
+            // password (see `revealStoredCredentials`) to fill it, or
+            // leaves it blank and the Keychain values are kept on save.
+            _name = State(initialValue: account.name)
+            _provider = State(initialValue: account.provider)
+            _region = State(initialValue: account.region)
+            _endpointOverride = State(initialValue: account.endpointOverride?.absoluteString ?? "")
+            _accountIdentifier = State(initialValue: account.accountID ?? "")
+            _defaultBucket = State(initialValue: account.defaultBucket ?? "")
+            _usesPathStyle = State(initialValue: account.usesPathStyle)
+        case .create:
+            let provider = S3Provider.awsS3
+            _name = State(initialValue: "")
+            _provider = State(initialValue: provider)
+            _region = State(initialValue: provider.defaultRegion)
+            _endpointOverride = State(initialValue: "")
+            _accountIdentifier = State(initialValue: "")
+            _defaultBucket = State(initialValue: "")
+            _usesPathStyle = State(initialValue: provider.usesPathStyleByDefault)
+        }
+    }
 
     private var storedCredentialsMissing: Bool {
         guard let storedKeys else { return false }
@@ -148,7 +185,6 @@ struct AddEditAccountSheet: View {
                         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12))
                 }
             }
-            .onAppear(perform: hydrate)
             .task { await checkStoredCredentials() }
         }
         .frame(minWidth: 520, minHeight: 600)
@@ -164,7 +200,6 @@ struct AddEditAccountSheet: View {
 
             providerPicker
                 .onChange(of: provider) { _, newValue in
-                    guard hasHydrated else { return }
                     applyProviderDefaults(for: newValue)
                 }
 
@@ -351,27 +386,6 @@ struct AddEditAccountSheet: View {
             region = newProvider.defaultRegion
         }
         usesPathStyle = newProvider.usesPathStyleByDefault
-    }
-
-    private func hydrate() {
-        defer { hasHydrated = true }
-        if case .edit(let account) = mode {
-            name = account.name
-            provider = account.provider
-            region = account.region
-            endpointOverride = account.endpointOverride?.absoluteString ?? ""
-            accountIdentifier = account.accountID ?? ""
-            defaultBucket = account.defaultBucket ?? ""
-            usesPathStyle = account.usesPathStyle
-            // Non-secret fields above are restored as expected. Secret
-            // material (access key, secret key, session token) is left
-            // blank — the user authenticates via Touch ID / password
-            // (see `revealStoredCredentials`) to fill them, or leaves
-            // them blank and the Keychain values are preserved on save.
-        } else {
-            region = provider.defaultRegion
-            usesPathStyle = provider.usesPathStyleByDefault
-        }
     }
 
     private func checkStoredCredentials() async {
