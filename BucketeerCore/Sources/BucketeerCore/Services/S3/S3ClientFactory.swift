@@ -79,21 +79,7 @@ public actor S3ClientFactory {
         )
         let awsClient = httpClient.map { AWSClient(credentialProvider: credentialProvider, httpClient: $0) }
             ?? AWSClient(credentialProvider: credentialProvider)
-        let endpoint = Self.endpoint(for: account)
-        let region = Region(rawValue: account.provider.signingRegion(for: account.region))
-        // Soto 7 defaults to path-style for non-AWS endpoints and
-        // virtual-host for amazonaws.com URLs. We opt into virtual-host
-        // for the other providers that publish virtual-host endpoints
-        // (Civo, R2, B2, Wasabi, DO Spaces).
-        let options: AWSServiceConfig.Options = account.usesPathStyle
-            ? []
-            : .s3ForceVirtualHost
-        let s3 = S3(
-            client: awsClient,
-            region: region,
-            endpoint: endpoint.absoluteString,
-            options: options
-        )
+        let s3 = Self.makeS3(client: awsClient, account: account)
         cache[account.id] = Cached(awsClient: awsClient, s3: s3, revision: revision)
         return s3
     }
@@ -135,23 +121,31 @@ public actor S3ClientFactory {
             )
         )
         do {
-            let endpoint = Self.endpoint(for: account)
-            let region = Region(rawValue: account.provider.signingRegion(for: account.region))
-            let options: AWSServiceConfig.Options = account.usesPathStyle
-                ? []
-                : .s3ForceVirtualHost
-            let s3 = S3(
-                client: awsClient,
-                region: region,
-                endpoint: endpoint.absoluteString,
-                options: options
-            )
+            let s3 = makeS3(client: awsClient, account: account)
             _ = try await S3Service.discoverBuckets(s3: s3, account: account)
             try await awsClient.shutdown()
         } catch {
             try? await awsClient.shutdown()
             throw error
         }
+    }
+
+    private static func makeS3(client: AWSClient, account: S3Account) -> S3 {
+        let region = Region(rawValue: account.provider.signingRegion(for: account.region))
+        // Soto 7 defaults to path-style for non-AWS endpoints and
+        // virtual-host for amazonaws.com URLs. We opt into virtual-host
+        // for the other providers that publish virtual-host endpoints
+        // (Civo, R2, B2, Wasabi, DO Spaces).
+        let options: AWSServiceConfig.Options = account.usesPathStyle
+            ? []
+            : .s3ForceVirtualHost
+        return S3(
+            client: client,
+            region: region,
+            endpoint: endpoint(for: account).absoluteString,
+            middleware: S3EmptyChecksumElementsMiddleware(),
+            options: options
+        )
     }
 
     // MARK: - Endpoint construction
